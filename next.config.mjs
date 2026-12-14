@@ -1,8 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // V1 : on garde le modèle de cache "classique" de Next.js (export const revalidate),
+  // plus simple à comprendre que Cache Components.
   turbopack: {
     rules: {
       "*.css": {

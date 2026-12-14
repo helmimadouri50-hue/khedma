@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Couleurs et police du site.
+   Chaque variable --color-xxx-500 crée les classes bg-xxx-500, text-xxx-500, border-xxx-500... */
+@theme {
+  --font-sans: "Cairo Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Bleu Sidi Bou Saïd : couleur principale */
+  --color-brand-50: #eef4fb;
+  --color-brand-100: #d7e5f5;
+  --color-brand-200: #afc9ea;
+  --color-brand-300: #7fa7da;
+  --color-brand-400: #4e80c4;
+  --color-brand-500: #2e68b6;
+  --color-brand-600: #1e5aa8;
+  --color-brand-700: #184a8c;
+  --color-brand-800: #163f75;
+  --color-brand-900: #10305a;
+  --color-brand-950: #0b213f;
+
+  /* Orange soleil : urgence, accents */
+  --color-sun-50: #fff8eb;
+  --color-sun-100: #feebc8;
+  --color-sun-300: #fcd34d;
+  --color-sun-400: #fbbf24;
+  --color-sun-500: #f59e0b;
+  --color-sun-600: #d97706;
+  --color-sun-700: #b45309;
+  --color-sun-800: #92400e;
+
+  /* Vert WhatsApp, assombri pour que le texte blanc reste lisible */
+  --color-wa-500: #25d366;
+  --color-wa-600: #0e7c41;
+  --color-wa-700: #0b6534;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Motif zellij discret (étoile à 8 branches), sur fond bleu */
+.bg-zellij {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1.2'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 28h4M52 28h4M28 0v4M28 52v4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Même motif, en bleu très léger, pour les fonds clairs */
+.bg-zellij-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%231e5aa8' stroke-opacity='0.07' stroke-width='1.2'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 28h4M52 28h4M28 0v4M28 52v4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Cache la barre de défilement des filtres rapides sur mobile */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
