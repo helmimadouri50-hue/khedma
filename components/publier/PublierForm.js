@@ -95,7 +95,8 @@ function buildMessage(v, t, dict, lang) {
     `${m.description} :`,
     v.description.trim(),
     "",
-    `✅ ${m.consent}`
+    // Pas d'emoji ici : le lien wa.me les transforme parfois en "�".
+    `${m.consent}`
   );
   // En anglais, pas d'espace avant les deux-points.
   const text = lines.join("\n");
