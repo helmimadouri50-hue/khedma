@@ -12,7 +12,7 @@ import PerkIcons from "./PerkIcons";
 // Astuce : toute la carte est cliquable grâce au lien du titre
 // (classe after:absolute after:inset-0 qui étend la zone du lien),
 // mais les boutons WhatsApp / Appeler restent cliquables séparément (z-10).
-export default function OffreCard({ offre, lang, dict, now }) {
+export default function OffreCard({ offre, lang, dict, now, distance = null }) {
   const gouvernorat = getGouvernorat(offre.gouvernorat);
 
   return (
@@ -41,6 +41,9 @@ export default function OffreCard({ offre, lang, dict, now }) {
           {offre.ville}
           {listSeparator(lang)}
           {gouvernoratName(gouvernorat, lang)}
+          {distance && (
+            <span className="ms-1 rounded-full bg-brand-50 px-2 py-0.5 text-xs font-bold text-brand-700">{distance}</span>
+          )}
         </li>
         <li className="flex items-center gap-2">
           <CalendarDays className="size-4 shrink-0 text-brand-500" aria-hidden="true" />

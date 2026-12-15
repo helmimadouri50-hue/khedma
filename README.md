@@ -66,6 +66,7 @@ lib/
   dates.js                 # dates à l'heure de la Tunisie
   format.js                # salaire, durée, téléphone
   whatsapp.js              # liens wa.me avec message pré-rempli
+  geo.js                   # position, distance (Haversine), liens Google Maps
   i18n.js                  # dictionnaires, sens de lecture (rtl pour l'arabe)
   locales.js               # liste des langues (fr, en, ar)
 proxy.js                   # redirige "/" vers "/fr", "/en" ou "/ar" selon le téléphone
@@ -101,6 +102,16 @@ Remplace-les par de vraies annonces avant de partager le site.
 1. Pousser le projet sur GitHub.
 2. Sur [vercel.com](https://vercel.com), « Add New Project », choisir le dépôt, puis « Deploy ».
 3. Mettre à jour `url` dans `data/site.js` avec l'adresse finale du site.
+
+## Localisation (« Près de moi »), sans base de données
+
+- Chaque annonce peut avoir `position: { lat, lng }` dans `data/offres.js`. L'employeur peut l'envoyer
+  depuis le formulaire (bouton « Ajouter la position du lieu de travail ») : elle arrive dans le message
+  WhatsApp sous forme de lien Google Maps, `https://maps.google.com/?q=LAT,LNG`.
+- Sans position, la distance est calculée depuis le chef-lieu du gouvernorat (affichée « ≈ »).
+- Le bouton « Près de moi » demande la position au navigateur du candidat, trie les offres par distance
+  et propose un rayon (10, 25, 50, 100 km). **La position du candidat n'est jamais envoyée au serveur.**
+- Le bouton « Itinéraire » ouvre Google Maps vers le lieu de travail (pas de clé API).
 
 ## Ajouter un texte dans les trois langues
 

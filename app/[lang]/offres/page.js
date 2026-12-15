@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SearchX } from "lucide-react";
 import ActiveFilters from "@/components/offres/ActiveFilters";
 import FiltersPanel from "@/components/offres/FiltersPanel";
-import OffreGrid from "@/components/offres/OffreGrid";
+import OffresResults from "@/components/offres/OffresResults";
 import SortSelect from "@/components/offres/SortSelect";
 import { getDictionary } from "@/lib/i18n";
 import {
@@ -24,7 +24,8 @@ export async function generateMetadata({ params }) {
 //   -> lang = "fr", searchParams = { gouvernorat: "sousse", urgent: "1" }
 export default async function OffresPage({ params, searchParams }) {
   const { lang } = await params;
-  const filters = parseFilters(await searchParams);
+  const sp = await searchParams;
+  const filters = parseFilters(sp);
   const dict = getDictionary(lang);
   const t = dict.offers;
   const now = new Date();
@@ -74,7 +75,12 @@ export default async function OffresPage({ params, searchParams }) {
           <ActiveFilters lang={lang} filters={filters} dict={dict} />
 
           {results.length > 0 ? (
-            <OffreGrid offres={results} lang={lang} dict={dict} now={now} columns={2} />
+            <OffresResults
+              offres={results}
+              lang={lang}
+              nowIso={now.toISOString()}
+              autoNear={sp.proche === "1"}
+            />
           ) : (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
               <SearchX className="mx-auto mb-3 size-10 text-slate-400" aria-hidden="true" />

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import { CalendarDays, CircleCheck, Clock, MapPin, MessageCircle, Send } from "lucide-react";
+import { CalendarDays, CircleCheck, Clock, Loader2, LocateFixed, MapPin, MessageCircle, Send, X } from "lucide-react";
 import categories from "@/data/categories";
 import gouvernorats, { getGouvernorat, gouvernoratName } from "@/data/gouvernorats";
 import { site } from "@/data/site";
@@ -12,6 +12,7 @@ import { formatDay, formatHour, todayInTunisia } from "@/lib/dates";
 import { formatDuree, formatPhone, formatSalaire, listSeparator } from "@/lib/format";
 import { getDictionary, locales } from "@/lib/i18n";
 import { whatsappLink } from "@/lib/whatsapp";
+import { getCurrentPosition, mapLink } from "@/lib/geo";
 
 const TYPES = ["journalier", "hebdomadaire", "mensuel", "saisonnier"];
 const SALARY_UNITS = ["heure", "jour", "semaine", "mois", "forfait"];
@@ -70,7 +71,7 @@ const schemas = Object.fromEntries(
 );
 
 // Le message WhatsApp envoyé à l'administrateur.
-function buildMessage(v, t, dict, lang) {
+function buildMessage(v, t, dict, lang, position) {
   const m = t.message;
   const phone = formatPhone(toTunisianNumber(v.telephone) ?? v.telephone);
   const lines = [
@@ -91,6 +92,7 @@ function buildMessage(v, t, dict, lang) {
     `${m.employeur} : ${v.employeur}`,
     `${m.telephone} : ${phone}`,
     `${m.whatsapp} : ${v.whatsappSame ? m.yes : m.no}`,
+    ...(position ? [`${m.position} : ${mapLink(position)}`] : []),
     "",
     `${m.description} :`,
     v.description.trim(),
@@ -110,6 +112,20 @@ export default function PublierForm({ lang }) {
   const t = dict.publish;
   const f = t.fields;
   const [sentLink, setSentLink] = useState(null);
+  // Position du lieu de travail (facultative), donnée par le téléphone de l'employeur.
+  const [position, setPosition] = useState(null);
+  const [positionStatus, setPositionStatus] = useState("idle"); // idle | loading | ok | denied | error | unsupported
+
+  function addPosition() {
+    setPositionStatus("loading");
+    getCurrentPosition()
+      .then((pos) => {
+        // 4 décimales ≈ 10 m de précision : largement suffisant.
+        setPosition({ lat: Number(pos.lat.toFixed(4)), lng: Number(pos.lng.toFixed(4)) });
+        setPositionStatus("ok");
+      })
+      .catch((err) => setPositionStatus(err.message));
+  }
 
   const {
     register,
@@ -145,7 +161,7 @@ export default function PublierForm({ lang }) {
   const values = useWatch({ control });
 
   function onSubmit(data) {
-    const link = whatsappLink(site.adminWhatsapp, buildMessage(data, t, dict, lang));
+    const link = whatsappLink(site.adminWhatsapp, buildMessage(data, t, dict, lang, position));
     setSentLink(link);
     window.open(link, "_blank", "noopener,noreferrer");
   }
@@ -257,6 +273,47 @@ export default function PublierForm({ lang }) {
                 ))}
               </select>
             </Field>
+          </div>
+
+          {/* Position du lieu de travail (facultatif) */}
+          <div className="space-y-2 rounded-xl bg-brand-50 p-4">
+            {positionStatus === "ok" ? (
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 font-bold text-brand-800">
+                  <CircleCheck className="size-5 text-emerald-600" aria-hidden="true" />
+                  {f.positionAdded}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPosition(null);
+                    setPositionStatus("idle");
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-bold text-slate-600 hover:bg-white"
+                >
+                  <X className="size-4" aria-hidden="true" />
+                  {f.removePosition}
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={addPosition}
+                disabled={positionStatus === "loading"}
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-brand-600 bg-white px-4 py-2.5 text-[15px] font-bold text-brand-700 hover:bg-brand-100 disabled:opacity-70"
+              >
+                {positionStatus === "loading" ? (
+                  <Loader2 className="size-5 animate-spin" aria-hidden="true" />
+                ) : (
+                  <LocateFixed className="size-5" aria-hidden="true" />
+                )}
+                {positionStatus === "loading" ? dict.geo.locating : f.sharePosition}
+              </button>
+            )}
+            <p className="text-sm text-slate-600">{f.positionHint}</p>
+            {["denied", "error", "unsupported"].includes(positionStatus) && (
+              <p role="alert" className="text-sm font-semibold text-sun-800">{dict.geo[positionStatus]}</p>
+            )}
           </div>
         </fieldset>
 

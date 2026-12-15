@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { CalendarCheck, GraduationCap, Sun, Timer, Zap } from "lucide-react";
+import { CalendarCheck, GraduationCap, LocateFixed, Sun, Timer, Zap } from "lucide-react";
 import { emptyFilters, offresHref } from "@/lib/offres";
 
 // Pastilles de filtres rapides. Chaque pastille est un simple lien
 // vers la liste des offres avec le bon filtre dans l'adresse.
 export default function QuickFilters({ lang, t, variant = "dark" }) {
   const chips = [
+    { label: t.near, icon: LocateFixed, href: `/${lang}/offres?proche=1` },
     { label: t.urgent, icon: Zap, href: offresHref(lang, emptyFilters, { urgent: true }) },
     { label: t.today, icon: CalendarCheck, href: offresHref(lang, emptyFilters, { aujourdhui: true }) },
     { label: t.oneDay, icon: Timer, href: offresHref(lang, emptyFilters, { unJour: true }) },

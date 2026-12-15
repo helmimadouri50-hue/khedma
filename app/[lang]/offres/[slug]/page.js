@@ -8,6 +8,7 @@ import {
   Flag,
   Hash,
   MapPin,
+  Navigation,
   ShieldAlert,
   Tag,
   TriangleAlert,
@@ -26,6 +27,7 @@ import { formatDuree, formatSalaire, listSeparator } from "@/lib/format";
 import { getDictionary, locales } from "@/lib/i18n";
 import { getAllOffres, getOffreBySlug, getSimilarOffres, getStatus } from "@/lib/offres";
 import { whatsappLink } from "@/lib/whatsapp";
+import { directionsLink, offrePosition } from "@/lib/geo";
 
 // Recalcul au plus toutes les heures (pour le statut "expirée").
 export const revalidate = 3600;
@@ -62,6 +64,7 @@ export default async function OffrePage({ params }) {
   const gouvernorat = getGouvernorat(offre.gouvernorat);
   const similar = getSimilarOffres(offre, now);
   const isOpen = status === "active";
+  const position = offrePosition(offre);
 
   // Début : la date exacte, et "Dès demain" en plus si c'est aujourd'hui ou demain.
   const today = todayInTunisia(now);
@@ -143,6 +146,21 @@ export default async function OffrePage({ params }) {
               </div>
             ))}
           </dl>
+
+          {position && (
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={directionsLink(position)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-brand-600 px-4 py-2.5 text-[15px] font-bold text-brand-700 hover:bg-brand-50"
+              >
+                <Navigation className="size-5 rtl:-scale-x-100" aria-hidden="true" />
+                {dict.geo.directions}
+              </a>
+              {position.approx && <p className="text-sm text-slate-500">{dict.geo.approx}</p>}
+            </div>
+          )}
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
             <h2 className="mb-3 text-xl font-bold text-slate-900">{t.description}</h2>
