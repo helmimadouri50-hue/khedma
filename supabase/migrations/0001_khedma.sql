@@ -171,3 +171,7 @@ revoke all on function public.soumettre_offre(jsonb) from public;
 grant execute on function public.soumettre_offre(jsonb) to anon, authenticated;
 revoke all on function public.is_admin() from public;
 grant execute on function public.is_admin() to anon, authenticated;
+-- Supabase donne par défaut des droits à anon/authenticated sur tout ce qui est créé : on les retire.
+revoke all on public.admins from anon, authenticated;
+revoke all on function public.touch_modifie_le() from public, anon, authenticated;
+revoke all on sequence public.offres_num from anon, authenticated;

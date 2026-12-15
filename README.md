@@ -72,30 +72,50 @@ lib/
 proxy.js                   # redirige "/" vers "/fr", "/en" ou "/ar" selon le téléphone
 ```
 
-## Ajouter une annonce reçue sur WhatsApp
+## Base de données (Supabase) et espace admin
 
-1. Ouvrir `data/offres.js`.
-2. Copier un bloc `{ ... }` et le coller **en haut** de la liste.
-3. Changer `id` (ex. `KH-0013`) et `slug` (ex. `serveur-cafe-sousse-kh-0013`) : ils doivent être uniques.
-4. Remplir les champs avec le message de l'employeur. Les valeurs possibles sont listées en haut du fichier.
-5. Choisir une `dateExpiration` (14 jours par défaut) : après cette date, l'annonce disparaît toute seule.
-6. Enregistrer, puis :
+Les annonces sont dans une base **Supabase** (projet `khedma`, région Paris).
 
-```bash
-git add data/offres.js
-git commit -m "Ajout de l'annonce KH-0013"
-git push
+- **Le formulaire `/publier`** enregistre l'annonce avec le statut `en_attente` (invisible sur le site)
+  et donne une référence à l'employeur (ex. `KH-0013`). WhatsApp reste possible, en option.
+- **L'espace admin `/admin`** (email + mot de passe) : valider, refuser, marquer « pourvue »,
+  prolonger de 7 jours, archiver. Après chaque action, les pages du site sont recalculées.
+- **La sécurité** est dans la base (RLS), pas dans le code du site :
+  - un visiteur ne lit que les annonces `active` et `pourvue` ;
+  - personne ne peut écrire directement dans la table : le formulaire passe par la fonction
+    `soumettre_offre()`, qui revérifie les champs et met toujours `en_attente` ;
+  - seuls les comptes listés dans la table `admins` peuvent modifier les annonces.
+- Le schéma complet est dans `supabase/migrations/0001_khedma.sql`,
+  les annonces d'exemple dans `supabase/seed.sql` (généré par `node scripts/seed-sql.mjs`).
+
+### Variables d'environnement
+
+Dans `.env.local` (jamais commité) et dans Vercel (Settings > Environment Variables) :
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://<projet>.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 ```
 
-Vercel redéploie le site automatiquement en une à deux minutes.
+La clé « publishable » est faite pour être publique. La clé **secret / service_role** ne doit
+jamais être mise dans ce projet.
+Sans ces variables, le site lit `data/offres.js` et le formulaire repasse par WhatsApp.
 
-**Retirer une annonce pourvue** : mettre `statut: "pourvue"`.
+### Ajouter un admin
+
+1. Supabase > Authentication > Users > « Add user » (email + mot de passe, « Auto Confirm User »).
+2. Supabase > SQL Editor :
+
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = 'ton-email@exemple.com';
+```
 
 ## ⚠️ Avant la mise en ligne publique
 
-Les 12 annonces de `data/offres.js` sont des **exemples** pour le développement :
+Les 12 annonces d'exemple (KH-0001 à KH-0012, dans la base et dans `data/offres.js`) servent au développement :
 leurs numéros (`+216 00 xxx xxx`) n'existent pas.
-Remplace-les par de vraies annonces avant de partager le site.
+Archive-les depuis `/admin` (ou supprime-les dans Supabase) avant de partager le site.
 
 ## Déploiement sur Vercel
 
