@@ -111,7 +111,12 @@ Remplace-les par de vraies annonces avant de partager le site.
 - Sans position, la distance est calculée depuis le chef-lieu du gouvernorat (affichée « ≈ »).
 - Le bouton « Près de moi » demande la position au navigateur du candidat, trie les offres par distance
   et propose un rayon (10, 25, 50, 100 km). **La position du candidat n'est jamais envoyée au serveur.**
-- Le bouton « Itinéraire » ouvre Google Maps vers le lieu de travail (pas de clé API).
+- Carte **dans le site** avec [Leaflet](https://leafletjs.com) + OpenStreetMap (gratuit, sans clé API) :
+  bouton « Liste | Carte » sur la page des offres, et petite carte sur chaque annonce (`components/map/OffresMap.js`).
+  Leaflet est chargé seulement dans le navigateur (`import("leaflet")` dans un `useEffect`).
+- Le bouton « Itinéraire » ouvre Google Maps pour le GPS (facultatif).
+- Les tuiles OpenStreetMap sont gratuites pour un trafic modéré. Si le site grossit beaucoup, passer à un
+  fournisseur de tuiles (MapTiler, Stadia…) en changeant une ligne dans `OffresMap.js`.
 
 ## Ajouter un texte dans les trois langues
 

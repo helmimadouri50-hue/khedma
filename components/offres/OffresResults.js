@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Loader2, LocateFixed, ShieldCheck, X } from "lucide-react";
+import { List, Loader2, LocateFixed, Map as MapIcon, ShieldCheck, X } from "lucide-react";
 import OffreCard from "./OffreCard";
+import OffresMap from "@/components/map/OffresMap";
+import { formatSalaire } from "@/lib/format";
 import { getDictionary } from "@/lib/i18n";
 import { distanceKm, getCurrentPosition, offrePosition, roundKm } from "@/lib/geo";
 
@@ -24,6 +26,7 @@ export default function OffresResults({ offres, lang, nowIso, autoNear = false, 
   // Si on arrive depuis la pastille "Près de moi" (?proche=1), on commence directement à localiser.
   const [status, setStatus] = useState(autoNear ? "loading" : "idle"); // idle | loading | ok | denied | error | unsupported
   const [radius, setRadius] = useState("all");
+  const [view, setView] = useState("list"); // list | map
 
   // Demande la position ; le résultat arrive plus tard (Promise).
   function askPosition() {
@@ -63,6 +66,26 @@ export default function OffresResults({ offres, lang, nowIso, autoNear = false, 
   }, [offres, position, radius]);
 
   const isActive = status === "ok";
+
+  // Points pour la carte (useMemo : la carte n'est recréée que si la liste change)
+  const mapPoints = useMemo(
+    () =>
+      list
+        .map(({ offre }) => ({ offre, pos: offrePosition(offre) }))
+        .filter((x) => x.pos)
+        .map(({ offre, pos }) => ({
+          id: offre.id,
+          lat: pos.lat,
+          lng: pos.lng,
+          approx: pos.approx,
+          title: offre.titre,
+          subtitle: `${formatSalaire(offre.salaire, dict, lang)} · ${offre.ville}`,
+          href: `/${lang}/offres/${offre.slug}`,
+          linkLabel: dict.card.details,
+        })),
+    [list, dict, lang],
+  );
+  const me = useMemo(() => (position ? { ...position, label: t.you } : null), [position, t.you]);
 
   return (
     <div className="space-y-4">
@@ -126,8 +149,31 @@ export default function OffresResults({ offres, lang, nowIso, autoNear = false, 
         )}
       </div>
 
+      {/* LISTE OU CARTE */}
+      <div role="group" aria-label={t.mapLabel} className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+        {[
+          ["list", t.list, List],
+          ["map", t.map, MapIcon],
+        ].map(([value, label, Icon]) => (
+          <button
+            key={value}
+            type="button"
+            onClick={() => setView(value)}
+            aria-pressed={view === value}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-[15px] font-bold transition-colors ${
+              view === value ? "bg-brand-600 text-white" : "text-slate-600 hover:bg-slate-100"
+            }`}
+          >
+            <Icon className="size-4" aria-hidden="true" />
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {view === "map" && list.length > 0 && <OffresMap points={mapPoints} me={me} height={520} label={t.mapLabel} />}
+
       {/* RÉSULTATS */}
-      {list.length > 0 ? (
+      {view === "map" && list.length > 0 ? null : list.length > 0 ? (
         <ul className={`grid grid-cols-1 gap-4 ${columns === 2 ? "md:grid-cols-2" : "md:grid-cols-2 xl:grid-cols-3"}`}>
           {list.map(({ offre, km, approx }) => (
             <li key={offre.id} className="flex">

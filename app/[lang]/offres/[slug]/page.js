@@ -19,6 +19,7 @@ import ContactButtons from "@/components/offres/ContactButtons";
 import OffreGrid from "@/components/offres/OffreGrid";
 import PerkIcons from "@/components/offres/PerkIcons";
 import ShareButton from "@/components/offres/ShareButton";
+import OffresMap from "@/components/map/OffresMap";
 import { getCategorie } from "@/data/categories";
 import { getGouvernorat, gouvernoratName } from "@/data/gouvernorats";
 import { site } from "@/data/site";
@@ -76,7 +77,11 @@ export default async function OffrePage({ params }) {
 
   const facts = [
     { icon: Wallet, label: t.salary, value: formatSalaire(offre.salaire, dict, lang), strong: true, wide: true },
-    { icon: MapPin, label: t.place, value: `${offre.ville}${listSeparator(lang)}${gouvernoratName(gouvernorat, lang)}` },
+    {
+      icon: MapPin,
+      label: t.place,
+      value: `${offre.ville}${listSeparator(lang)}${gouvernoratName(gouvernorat, lang)}`,
+    },
     { icon: CalendarDays, label: t.start, value: startDate, sub: startHint, highlight: true },
     { icon: Clock, label: t.duration, value: formatDuree(offre.duree, dict), sub: dict.types[offre.type] },
     { icon: Tag, label: t.category, value: categorie?.name[lang] },
@@ -148,23 +153,36 @@ export default async function OffrePage({ params }) {
           </dl>
 
           {position && (
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={directionsLink(position)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-brand-600 px-4 py-2.5 text-[15px] font-bold text-brand-700 hover:bg-brand-50"
-              >
-                <Navigation className="size-5 rtl:-scale-x-100" aria-hidden="true" />
-                {dict.geo.directions}
-              </a>
-              {position.approx && <p className="text-sm text-slate-500">{dict.geo.approx}</p>}
-            </div>
+            <section className="space-y-3">
+              <h2 className="text-xl font-bold text-slate-900">{dict.geo.workplace}</h2>
+              <OffresMap
+                single
+                height={260}
+                label={dict.geo.workplace}
+                points={[
+                  { id: offre.id, lat: position.lat, lng: position.lng, approx: position.approx, title: offre.titre },
+                ]}
+              />
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={directionsLink(position)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border-2 border-brand-600 px-4 py-2.5 text-[15px] font-bold text-brand-700 hover:bg-brand-50"
+                >
+                  <Navigation className="size-5 rtl:-scale-x-100" aria-hidden="true" />
+                  {dict.geo.directions}
+                </a>
+                {position.approx && <p className="text-sm text-slate-500">{dict.geo.approx}</p>}
+              </div>
+            </section>
           )}
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
             <h2 className="mb-3 text-xl font-bold text-slate-900">{t.description}</h2>
-            <p dir="auto" className="whitespace-pre-line text-[17px] leading-relaxed text-slate-700">{offre.description}</p>
+            <p dir="auto" className="whitespace-pre-line text-[17px] leading-relaxed text-slate-700">
+              {offre.description}
+            </p>
 
             <h3 className="mb-2 mt-6 font-bold text-slate-900">{t.perks}</h3>
             {offre.avantages.length > 0 ? (
@@ -239,7 +257,10 @@ export default async function OffrePage({ params }) {
 
       {/* Barre de contact fixée en bas de l'écran sur mobile */}
       {isOpen && (
-        <div data-contact-bar className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 p-3 backdrop-blur lg:hidden">
+        <div
+          data-contact-bar
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 p-3 backdrop-blur lg:hidden"
+        >
           <ContactButtons offre={offre} dict={dict} size="lg" className="mx-auto max-w-xl" />
         </div>
       )}

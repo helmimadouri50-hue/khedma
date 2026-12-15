@@ -197,6 +197,11 @@ const en = {
     noneInRadius: "No jobs within this distance. Try a bigger radius.",
     directions: "Directions",
     approx: "Approximate location (governorate centre)",
+    list: "List",
+    map: "Map",
+    you: "You are here",
+    workplace: "Workplace",
+    mapLabel: "Map of jobs",
   },
   publish: {
     title: "Post a job",

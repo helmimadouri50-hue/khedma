@@ -198,6 +198,11 @@ const fr = {
     noneInRadius: "Aucune offre dans ce rayon. Essayez une distance plus grande.",
     directions: "Itinéraire",
     approx: "Position approximative (centre du gouvernorat)",
+    list: "Liste",
+    map: "Carte",
+    you: "Vous êtes ici",
+    workplace: "Lieu de travail",
+    mapLabel: "Carte des offres",
   },
   publish: {
     title: "Publier une annonce",
