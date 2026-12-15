@@ -100,7 +100,7 @@ const ar = {
     new: "جديد",
     urgent: "مستعجل",
     students: "يقبلو الطلبة",
-    call: "عيّط",
+    call: "إتصل",
     whatsapp: "واتساب",
     details: "شوف الإعلان",
   },
