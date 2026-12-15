@@ -7,10 +7,11 @@ import OffreGrid from "@/components/offres/OffreGrid";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { getDictionary } from "@/lib/i18n";
 import { countByCategorie, getActiveOffres, sortOffres } from "@/lib/offres";
+import { loadOffres } from "@/lib/offres-source";
 
 // La page est recalculée au plus toutes les heures :
 // les annonces expirées disparaissent donc toutes seules.
-export const revalidate = 3600;
+export const revalidate = 300;
 
 const trustIcons = [BadgeCheck, CalendarClock, Wallet, PhoneCall];
 
@@ -20,7 +21,8 @@ export default async function HomePage({ params }) {
   const t = dict.home;
   const now = new Date();
 
-  const actives = getActiveOffres(now);
+  const all = await loadOffres();
+  const actives = getActiveOffres(all, now);
   const urgentes = actives.filter((o) => o.urgent).slice(0, 3);
   const nouvelles = sortOffres(actives.filter((o) => !o.urgent), "recent").slice(0, 6);
 
@@ -78,7 +80,7 @@ export default async function HomePage({ params }) {
         {/* CATÉGORIES */}
         <section aria-labelledby="categories-title">
           <SectionHeader title={<span id="categories-title">{t.categoriesTitle}</span>} />
-          <CategoryGrid lang={lang} counts={countByCategorie(now)} countLabel={dict.categoriesPage.count} />
+          <CategoryGrid lang={lang} counts={countByCategorie(all, now)} countLabel={dict.categoriesPage.count} />
         </section>
 
         {/* COMMENT ÇA MARCHE */}

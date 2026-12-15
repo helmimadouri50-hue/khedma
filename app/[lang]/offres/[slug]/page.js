@@ -26,21 +26,23 @@ import { site } from "@/data/site";
 import { addDays, formatDay, formatHour, startLabel, timeAgo, todayInTunisia } from "@/lib/dates";
 import { formatDuree, formatSalaire, listSeparator } from "@/lib/format";
 import { getDictionary, locales } from "@/lib/i18n";
-import { getAllOffres, getOffreBySlug, getSimilarOffres, getStatus } from "@/lib/offres";
+import { getSimilarOffres, getStatus } from "@/lib/offres";
+import { loadOffres } from "@/lib/offres-source";
 import { whatsappLink } from "@/lib/whatsapp";
 import { directionsLink, offrePosition } from "@/lib/geo";
 
 // Recalcul au plus toutes les heures (pour le statut "expirée").
-export const revalidate = 3600;
+export const revalidate = 300;
 
 // Prépare une page pour chaque annonce, dans chaque langue, au moment du build.
-export function generateStaticParams() {
-  return locales.flatMap((lang) => getAllOffres().map((o) => ({ lang, slug: o.slug })));
+export async function generateStaticParams() {
+  const all = await loadOffres();
+  return locales.flatMap((lang) => all.map((o) => ({ lang, slug: o.slug })));
 }
 
 export async function generateMetadata({ params }) {
   const { lang, slug } = await params;
-  const offre = getOffreBySlug(slug);
+  const offre = (await loadOffres()).find((o) => o.slug === slug);
   if (!offre) return {};
   const dict = getDictionary(lang);
   const description = `${formatSalaire(offre.salaire, dict, lang)} · ${offre.ville} · ${offre.description.slice(0, 120)}…`;
@@ -54,7 +56,8 @@ export async function generateMetadata({ params }) {
 export default async function OffrePage({ params }) {
   // Le même bug que dans locatunisie, évité ici : on attend `params` avant de lire slug.
   const { lang, slug } = await params;
-  const offre = getOffreBySlug(slug);
+  const all = await loadOffres();
+  const offre = all.find((o) => o.slug === slug);
   if (!offre) notFound();
 
   const dict = getDictionary(lang);
@@ -63,7 +66,7 @@ export default async function OffrePage({ params }) {
   const status = getStatus(offre, now);
   const categorie = getCategorie(offre.categorie);
   const gouvernorat = getGouvernorat(offre.gouvernorat);
-  const similar = getSimilarOffres(offre, now);
+  const similar = getSimilarOffres(all, offre, now);
   const isOpen = status === "active";
   const position = offrePosition(offre);
 

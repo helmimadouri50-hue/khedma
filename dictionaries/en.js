@@ -58,7 +58,7 @@ const en = {
     howEmployer: "You're looking for someone",
     howEmployerSteps: [
       { title: "Fill in the form", text: "Two minutes, no account, no fees." },
-      { title: "Send it on WhatsApp", text: "Your ad goes to our team, already written." },
+      { title: "Send it", text: "Your ad goes straight to our team." },
       { title: "Get calls", text: "We check it and publish it, candidates call you." },
     ],
     employerBoxTitle: "An extra for this weekend? A team for the season?",
@@ -262,6 +262,23 @@ const en = {
     sentTitle: "Your ad is ready",
     sentText: "If WhatsApp didn't open, tap the button below, then press Send. We'll confirm when your ad is online, with its reference.",
     sentAgain: "Open WhatsApp",
+    online: {
+      steps: [
+        { title: "Fill in", text: "The details of the job." },
+        { title: "Send", text: "One click and your ad reaches us directly." },
+        { title: "It's online", text: "After review, usually the same day." },
+      ],
+      submit: "Send the ad",
+      sending: "Sending…",
+      submitHint: "Our team reviews your ad before it is published.",
+      sentTitle: "Ad sent!",
+      sentText: (id) => `Reference: ${id}. We're checking it and it will be online soon, usually the same day. Keep the reference: you'll need it to change the ad.`,
+      notify: "Let us know on WhatsApp (optional)",
+      another: "Post another ad",
+      errorText: "The ad couldn't be sent. Try again, or send it on WhatsApp:",
+      busyText: "Lots of ads are waiting for review right now. Send yours on WhatsApp:",
+      fallback: "Send on WhatsApp",
+    },
     rulesTitle: "Ads we refuse",
     rules: [
       "Ads asking candidates for money.",

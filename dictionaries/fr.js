@@ -58,7 +58,7 @@ const fr = {
     howEmployer: "Vous cherchez quelqu'un",
     howEmployerSteps: [
       { title: "Remplissez le formulaire", text: "Deux minutes, sans compte et sans frais." },
-      { title: "Envoyez sur WhatsApp", text: "Votre annonce part, déjà rédigée, vers notre équipe." },
+      { title: "Envoyez-la", text: "Votre annonce arrive directement chez notre équipe." },
       { title: "Recevez les appels", text: "Nous vérifions et publions, les candidats vous appellent." },
     ],
     employerBoxTitle: "Un extra pour ce week-end ? Une équipe pour la saison ?",
@@ -263,6 +263,23 @@ const fr = {
     sentTitle: "Votre annonce est prête",
     sentText: "Si WhatsApp ne s'est pas ouvert, appuyez sur le bouton ci-dessous, puis sur Envoyer. Nous vous confirmerons la mise en ligne avec la référence de l'annonce.",
     sentAgain: "Ouvrir WhatsApp",
+    online: {
+      steps: [
+        { title: "Remplissez", text: "Les informations de la mission." },
+        { title: "Envoyez", text: "Un clic, l'annonce arrive directement chez nous." },
+        { title: "C'est en ligne", text: "Après vérification, en général le jour même." },
+      ],
+      submit: "Envoyer l'annonce",
+      sending: "Envoi en cours…",
+      submitHint: "Votre annonce est relue par notre équipe avant d'être publiée.",
+      sentTitle: "Annonce envoyée !",
+      sentText: (id) => `Référence : ${id}. Nous la vérifions et elle sera en ligne bientôt, en général le jour même. Gardez la référence : elle sert si vous voulez la modifier.`,
+      notify: "Nous prévenir sur WhatsApp (facultatif)",
+      another: "Publier une autre annonce",
+      errorText: "L'annonce n'a pas pu être envoyée. Réessayez, ou envoyez-la sur WhatsApp :",
+      busyText: "Beaucoup d'annonces sont en attente en ce moment. Envoyez la vôtre sur WhatsApp :",
+      fallback: "Envoyer sur WhatsApp",
+    },
     rulesTitle: "Annonces refusées",
     rules: [
       "Annonces demandant de l'argent aux candidats.",

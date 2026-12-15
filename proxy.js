@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
+import { createServerClient } from "@supabase/ssr";
 
 // Le proxy s'exécute avant chaque page.
-// Rôle ici : si l'adresse n'a pas de langue (ex. "/" ou "/offres"),
-// on redirige vers /fr/... ou /en/... selon la langue du navigateur.
+// 1. Site public : si l'adresse n'a pas de langue (ex. "/" ou "/offres"),
+//    on redirige vers /fr/..., /en/... ou /ar/... selon la langue du navigateur.
+// 2. Espace admin (/admin) : on rafraîchit la session Supabase (cookies).
 const locales = ["fr", "en", "ar"];
 
 function getLocale(request) {
@@ -14,8 +16,36 @@ function getLocale(request) {
   return "fr";
 }
 
-export function proxy(request) {
+async function refreshAdminSession(request) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  let response = NextResponse.next({ request });
+  if (!url || !key) return response;
+
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesToSet) {
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({ request });
+        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+      },
+    },
+  });
+  // Vérifie (et renouvelle si besoin) la session. La page admin revérifie de son côté.
+  await supabase.auth.getUser();
+  return response;
+}
+
+export async function proxy(request) {
   const { pathname } = request.nextUrl;
+
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return refreshAdminSession(request);
+  }
+
   const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
   if (hasLocale) return;
 

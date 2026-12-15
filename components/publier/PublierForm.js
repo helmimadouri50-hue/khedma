@@ -3,72 +3,17 @@
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
 import { CalendarDays, CircleCheck, Clock, Loader2, LocateFixed, MapPin, MessageCircle, Send, X } from "lucide-react";
 import categories from "@/data/categories";
 import gouvernorats, { getGouvernorat, gouvernoratName } from "@/data/gouvernorats";
 import { site } from "@/data/site";
 import { formatDay, formatHour, todayInTunisia } from "@/lib/dates";
 import { formatDuree, formatPhone, formatSalaire, listSeparator } from "@/lib/format";
-import { getDictionary, locales } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n";
+import { DURATION_UNITS, PERKS, SALARY_UNITS, schemas, toTunisianNumber, TYPES } from "@/lib/publier";
 import { whatsappLink } from "@/lib/whatsapp";
+import { soumettreAnnonce } from "@/app/[lang]/publier/actions";
 import { getCurrentPosition, mapLink } from "@/lib/geo";
-
-const TYPES = ["journalier", "hebdomadaire", "mensuel", "saisonnier"];
-const SALARY_UNITS = ["heure", "jour", "semaine", "mois", "forfait"];
-const DURATION_UNITS = ["jour", "semaine", "mois", "saison"];
-const PERKS = ["loge", "nourri", "transport"];
-
-// Numéro tunisien : 8 chiffres qui commencent par 2 à 9,
-// écrit avec ou sans +216 / 00216, avec ou sans espaces.
-function toTunisianNumber(value = "") {
-  let digits = value.replace(/\D/g, "");
-  if (digits.startsWith("00216")) digits = digits.slice(5);
-  else if (digits.startsWith("216") && digits.length === 11) digits = digits.slice(3);
-  return /^[2-9]\d{7}$/.test(digits) ? `+216${digits}` : null;
-}
-
-// Le schéma Yup décrit les règles de chaque champ.
-// Il est créé avec les messages d'erreur de la langue choisie.
-function buildSchema(e) {
-  return yup.object({
-    titre: yup.string().trim().required(e.required).min(5, e.titreMin).max(60, e.titreMax),
-    categorie: yup.string().required(e.required),
-    type: yup.string().required(e.required),
-    description: yup.string().trim().required(e.required).min(20, e.descriptionMin).max(800, e.descriptionMax),
-    gouvernorat: yup.string().required(e.required),
-    ville: yup.string().trim().required(e.required),
-    dateDebut: yup
-      .string()
-      .required(e.required)
-      .test("not-past", e.dateDebut, (value) => !value || value >= todayInTunisia()),
-    heureDebut: yup.string(),
-    dureeValeur: yup
-      .number()
-      .typeError(e.dureeValeur)
-      .required(e.dureeValeur)
-      .integer(e.dureeValeur)
-      .min(1, e.dureeValeur),
-    dureeUnite: yup.string().required(e.required),
-    salaire: yup.number().typeError(e.salaire).required(e.salaire).min(1, e.salaire).max(100000, e.salaire),
-    salaireUnite: yup.string().required(e.required),
-    avantages: yup.array().of(yup.string()),
-    etudiants: yup.boolean(),
-    urgent: yup.boolean(),
-    employeur: yup.string().trim().required(e.required),
-    telephone: yup
-      .string()
-      .required(e.required)
-      .test("tn-phone", e.phone, (value) => Boolean(toTunisianNumber(value))),
-    whatsappSame: yup.boolean(),
-    consent: yup.boolean().oneOf([true], e.consent),
-  });
-}
-
-// Un schéma par langue, créé une seule fois au chargement du fichier.
-const schemas = Object.fromEntries(
-  locales.map((lang) => [lang, buildSchema(getDictionary(lang).publish.errors)])
-);
 
 // Le message WhatsApp envoyé à l'administrateur.
 function buildMessage(v, t, dict, lang, position) {
@@ -105,13 +50,20 @@ function buildMessage(v, t, dict, lang, position) {
   return lang === "en" ? text.replace(/ :(?=\s|$)/gm, ":") : text;
 }
 
-export default function PublierForm({ lang }) {
+// online = true quand la base Supabase est branchée :
+// l'annonce est alors enregistrée directement, WhatsApp devient facultatif.
+export default function PublierForm({ lang, online = false }) {
   // Les dictionnaires sont importés ici directement (côté navigateur),
   // car ce composant a besoin des fonctions de formatage.
   const dict = getDictionary(lang);
   const t = dict.publish;
   const f = t.fields;
   const [sentLink, setSentLink] = useState(null);
+  // Annonce enregistrée dans la base : { id, link }
+  const [saved, setSaved] = useState(null);
+  // Échec de l'envoi : { code, link } (link = WhatsApp, en secours)
+  const [failure, setFailure] = useState(null);
+  const o = t.online;
   // Position du lieu de travail (facultative), donnée par le téléphone de l'employeur.
   const [position, setPosition] = useState(null);
   const [positionStatus, setPositionStatus] = useState("idle"); // idle | loading | ok | denied | error | unsupported
@@ -160,10 +112,53 @@ export default function PublierForm({ lang }) {
   // useWatch() renvoie les valeurs du formulaire en direct, pour l'aperçu.
   const values = useWatch({ control });
 
-  function onSubmit(data) {
+  async function onSubmit(data) {
+    if (online) {
+      setFailure(null);
+      const res = await soumettreAnnonce(lang, data, position);
+      if (res.ok) {
+        const text = `${t.message.header} – ${res.id}\n\n${buildMessage(data, t, dict, lang, position)}`;
+        setSaved({ id: res.id, link: whatsappLink(site.adminWhatsapp, text) });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      if (res.code !== "no_db") {
+        setFailure({ code: res.code, link: whatsappLink(site.adminWhatsapp, buildMessage(data, t, dict, lang, position)) });
+        return;
+      }
+    }
+    // Sans base (ou base pas configurée) : l'ancien fonctionnement, par WhatsApp.
     const link = whatsappLink(site.adminWhatsapp, buildMessage(data, t, dict, lang, position));
     setSentLink(link);
     window.open(link, "_blank", "noopener,noreferrer");
+  }
+
+  if (saved) {
+    return (
+      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center sm:p-10" role="status">
+        <CircleCheck className="mx-auto mb-3 size-12 text-emerald-600" aria-hidden="true" />
+        <h2 className="text-2xl font-extrabold text-slate-900">{o.sentTitle}</h2>
+        <p className="mx-auto mt-2 max-w-md text-slate-700">{o.sentText(saved.id)}</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <a
+            href={saved.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl border border-wa-600 bg-white px-5 py-3 font-bold text-wa-700 hover:bg-emerald-50"
+          >
+            <MessageCircle className="size-5" aria-hidden="true" />
+            {o.notify}
+          </a>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 font-bold text-white hover:bg-brand-700"
+          >
+            {o.another}
+          </button>
+        </div>
+      </div>
+    );
   }
 
   if (sentLink) {
@@ -405,10 +400,28 @@ export default function PublierForm({ lang }) {
             disabled={isSubmitting}
             className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-wa-600 px-6 text-lg font-extrabold text-white transition-colors hover:bg-wa-700 disabled:opacity-60"
           >
-            <Send className="size-5" aria-hidden="true" />
-            {t.submit}
+            {isSubmitting ? (
+              <Loader2 className="size-5 animate-spin" aria-hidden="true" />
+            ) : (
+              <Send className="size-5" aria-hidden="true" />
+            )}
+            {online ? (isSubmitting ? o.sending : o.submit) : t.submit}
           </button>
-          <p className="text-center text-sm text-slate-500">{t.submitHint}</p>
+          <p className="text-center text-sm text-slate-500">{online ? o.submitHint : t.submitHint}</p>
+          {failure && (
+            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-[15px] text-red-800">
+              <p className="font-semibold">{failure.code === "busy" ? o.busyText : o.errorText}</p>
+              <a
+                href={failure.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-2 rounded-xl bg-wa-600 px-4 py-2.5 font-bold text-white hover:bg-wa-700"
+              >
+                <MessageCircle className="size-5" aria-hidden="true" />
+                {o.fallback}
+              </a>
+            </div>
+          )}
         </div>
       </form>
 

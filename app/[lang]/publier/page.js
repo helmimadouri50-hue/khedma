@@ -1,5 +1,6 @@
 import PublierForm from "@/components/publier/PublierForm";
 import { getDictionary } from "@/lib/i18n";
+import { hasSupabase } from "@/lib/supabase/config";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -17,7 +18,7 @@ export default async function PublierPage({ params }) {
       <p className="mt-2 max-w-2xl text-lg text-slate-600">{t.subtitle}</p>
 
       <ol className="my-8 grid gap-3 sm:grid-cols-3">
-        {t.steps.map((step, i) => (
+        {(hasSupabase ? t.online.steps : t.steps).map((step, i) => (
           <li key={step.title} className="flex gap-3 rounded-2xl bg-brand-50 p-4">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-extrabold text-white">
               {i + 1}
@@ -30,7 +31,7 @@ export default async function PublierPage({ params }) {
         ))}
       </ol>
 
-      <PublierForm lang={lang} />
+      <PublierForm lang={lang} online={hasSupabase} />
     </div>
   );
 }

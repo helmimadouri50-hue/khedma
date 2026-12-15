@@ -6,8 +6,9 @@ import CategoryIcon from "@/components/ui/CategoryIcon";
 import categories, { getCategorie } from "@/data/categories";
 import { getDictionary, locales } from "@/lib/i18n";
 import { getActiveOffres } from "@/lib/offres";
+import { loadOffres } from "@/lib/offres-source";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => categories.map((c) => ({ lang, slug: c.slug })));
@@ -27,7 +28,7 @@ export default async function CategoriePage({ params }) {
   const dict = getDictionary(lang);
   const t = dict.categoriesPage;
   const now = new Date();
-  const offres = getActiveOffres(now).filter((o) => o.categorie === slug);
+  const offres = getActiveOffres(await loadOffres(), now).filter((o) => o.categorie === slug);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">

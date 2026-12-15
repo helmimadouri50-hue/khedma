@@ -13,6 +13,7 @@ import {
   parseFilters,
   sortOffres,
 } from "@/lib/offres";
+import { loadOffres } from "@/lib/offres-source";
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -30,7 +31,7 @@ export default async function OffresPage({ params, searchParams }) {
   const t = dict.offers;
   const now = new Date();
 
-  const results = sortOffres(filterOffres(getActiveOffres(now), filters, now), filters.tri);
+  const results = sortOffres(filterOffres(getActiveOffres(await loadOffres(), now), filters, now), filters.tri);
   const activeCount = countActiveFilters(filters);
 
   // Les Client Components ne peuvent recevoir que des données simples (pas de fonctions).
