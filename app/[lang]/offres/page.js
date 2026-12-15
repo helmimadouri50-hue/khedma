@@ -64,7 +64,7 @@ export default async function OffresPage({ params, searchParams }) {
               types: dict.types,
               perks: dict.perks,
               quick: dict.quick,
-              currency: lang === "fr" ? "DT" : "TND",
+              currency: dict.currency,
               perDay: dict.salaryUnits.jour,
             }}
           />

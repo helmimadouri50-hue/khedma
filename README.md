@@ -4,7 +4,7 @@ Plateforme tunisienne de **missions courtes et de travail saisonnier**.
 Les employeurs publient des annonces (à la journée, à la semaine, au mois ou pour la saison),
 les candidats les consultent et contactent l'employeur directement par téléphone ou WhatsApp.
 
-Site bilingue : **français** (`/fr`) et **anglais** (`/en`).
+Site en trois langues : **français** (`/fr`), **anglais** (`/en`) et **arabe, en dérja tunisienne** (`/ar`, de droite à gauche).
 
 ## Technologies
 
@@ -60,14 +60,15 @@ data/
   gouvernorats.js          # les 24 gouvernorats
   site.js                  # numéro WhatsApp de l'administrateur
 dictionaries/
-  fr.js, en.js             # tous les textes de l'interface
+  fr.js, en.js, ar.js      # tous les textes de l'interface (ar = dérja tunisienne)
 lib/
   offres.js                # filtrer, trier, statut (active / expirée / pourvue)
   dates.js                 # dates à l'heure de la Tunisie
   format.js                # salaire, durée, téléphone
   whatsapp.js              # liens wa.me avec message pré-rempli
-  i18n.js                  # langues et dictionnaires
-proxy.js                   # redirige "/" vers "/fr" ou "/en"
+  i18n.js                  # dictionnaires, sens de lecture (rtl pour l'arabe)
+  locales.js               # liste des langues (fr, en, ar)
+proxy.js                   # redirige "/" vers "/fr", "/en" ou "/ar" selon le téléphone
 ```
 
 ## Ajouter une annonce reçue sur WhatsApp
@@ -100,6 +101,15 @@ Remplace-les par de vraies annonces avant de partager le site.
 1. Pousser le projet sur GitHub.
 2. Sur [vercel.com](https://vercel.com), « Add New Project », choisir le dépôt, puis « Deploy ».
 3. Mettre à jour `url` dans `data/site.js` avec l'adresse finale du site.
+
+## Ajouter un texte dans les trois langues
+
+1. Ajouter la clé dans `dictionaries/fr.js`, `dictionaries/en.js` **et** `dictionaries/ar.js` (mêmes clés partout).
+2. L'utiliser dans le composant : `dict.maSection.maCle`.
+
+En arabe, la page est en `dir="rtl"`. Pour que la mise en page s'inverse bien, utiliser les classes
+Tailwind « logiques » : `ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `border-s`… plutôt que
+`ml-`, `mr-`, `pl-`, `pr-`, `left-`, `right-`, `border-l`. Pour une flèche : `rtl:rotate-180`.
 
 ## Choix techniques (pour comprendre le code)
 

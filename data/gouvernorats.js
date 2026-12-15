@@ -1,34 +1,41 @@
 // Les 24 gouvernorats de Tunisie.
 // `slug` sert dans les adresses (ex. /fr/offres?gouvernorat=sousse).
+// `name` est utilisé en français et en anglais, `ar` en arabe.
 const gouvernorats = [
-  { slug: "tunis", name: "Tunis" },
-  { slug: "ariana", name: "Ariana" },
-  { slug: "ben-arous", name: "Ben Arous" },
-  { slug: "manouba", name: "Manouba" },
-  { slug: "nabeul", name: "Nabeul" },
-  { slug: "zaghouan", name: "Zaghouan" },
-  { slug: "bizerte", name: "Bizerte" },
-  { slug: "beja", name: "Béja" },
-  { slug: "jendouba", name: "Jendouba" },
-  { slug: "le-kef", name: "Le Kef" },
-  { slug: "siliana", name: "Siliana" },
-  { slug: "sousse", name: "Sousse" },
-  { slug: "monastir", name: "Monastir" },
-  { slug: "mahdia", name: "Mahdia" },
-  { slug: "sfax", name: "Sfax" },
-  { slug: "kairouan", name: "Kairouan" },
-  { slug: "kasserine", name: "Kasserine" },
-  { slug: "sidi-bouzid", name: "Sidi Bouzid" },
-  { slug: "gabes", name: "Gabès" },
-  { slug: "medenine", name: "Médenine" },
-  { slug: "tataouine", name: "Tataouine" },
-  { slug: "gafsa", name: "Gafsa" },
-  { slug: "tozeur", name: "Tozeur" },
-  { slug: "kebili", name: "Kébili" },
+  { slug: "tunis", name: "Tunis", ar: "تونس" },
+  { slug: "ariana", name: "Ariana", ar: "أريانة" },
+  { slug: "ben-arous", name: "Ben Arous", ar: "بن عروس" },
+  { slug: "manouba", name: "Manouba", ar: "منوبة" },
+  { slug: "nabeul", name: "Nabeul", ar: "نابل" },
+  { slug: "zaghouan", name: "Zaghouan", ar: "زغوان" },
+  { slug: "bizerte", name: "Bizerte", ar: "بنزرت" },
+  { slug: "beja", name: "Béja", ar: "باجة" },
+  { slug: "jendouba", name: "Jendouba", ar: "جندوبة" },
+  { slug: "le-kef", name: "Le Kef", ar: "الكاف" },
+  { slug: "siliana", name: "Siliana", ar: "سليانة" },
+  { slug: "sousse", name: "Sousse", ar: "سوسة" },
+  { slug: "monastir", name: "Monastir", ar: "المنستير" },
+  { slug: "mahdia", name: "Mahdia", ar: "المهدية" },
+  { slug: "sfax", name: "Sfax", ar: "صفاقس" },
+  { slug: "kairouan", name: "Kairouan", ar: "القيروان" },
+  { slug: "kasserine", name: "Kasserine", ar: "القصرين" },
+  { slug: "sidi-bouzid", name: "Sidi Bouzid", ar: "سيدي بوزيد" },
+  { slug: "gabes", name: "Gabès", ar: "قابس" },
+  { slug: "medenine", name: "Médenine", ar: "مدنين" },
+  { slug: "tataouine", name: "Tataouine", ar: "تطاوين" },
+  { slug: "gafsa", name: "Gafsa", ar: "قفصة" },
+  { slug: "tozeur", name: "Tozeur", ar: "توزر" },
+  { slug: "kebili", name: "Kébili", ar: "قبلي" },
 ];
 
 export default gouvernorats;
 
 export function getGouvernorat(slug) {
   return gouvernorats.find((g) => g.slug === slug);
+}
+
+// Nom du gouvernorat dans la langue de la page.
+export function gouvernoratName(g, lang) {
+  if (!g) return "";
+  return lang === "ar" ? g.ar : g.name;
 }

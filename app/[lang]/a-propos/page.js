@@ -38,7 +38,7 @@ export default async function AboutPage({ params }) {
 
       <section className="mt-10">
         <h2 className="mb-3 text-2xl font-extrabold text-slate-900">{t.forWhoTitle}</h2>
-        <ul className="list-disc space-y-2 pl-6 text-[17px] text-slate-700">
+        <ul className="list-disc space-y-2 ps-6 text-[17px] text-slate-700">
           {t.forWho.map((item) => (
             <li key={item}>{item}</li>
           ))}

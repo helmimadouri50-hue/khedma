@@ -1,6 +1,7 @@
 // Tous les textes de l'interface en français.
 // Règle : aucun texte affiché ne doit être écrit directement dans un composant.
 const fr = {
+  currency: "DT",
   meta: {
     title: "Khedma – Missions courtes et travail saisonnier en Tunisie",
     description:
@@ -15,8 +16,7 @@ const fr = {
     publishShort: "Publier",
     menu: "Menu",
     close: "Fermer",
-    language: "English",
-    languageShort: "EN",
+    languageLabel: "Langue",
     home: "Accueil",
   },
   hero: {

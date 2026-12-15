@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BadgeCheck, CalendarClock, Megaphone, PhoneCall, Wallet } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarClock, Megaphone, PhoneCall, Wallet } from "lucide-react";
 import SearchBox from "@/components/home/SearchBox";
 import QuickFilters from "@/components/home/QuickFilters";
 import CategoryGrid from "@/components/home/CategoryGrid";
@@ -32,7 +32,7 @@ export default async function HomePage({ params }) {
           <p className="mb-3 inline-flex rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-brand-100">
             {dict.hero.eyebrow}
           </p>
-          <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl">
+          <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight rtl:leading-[1.35] sm:text-6xl">
             {dict.hero.title} <span className="text-sun-400">{dict.hero.titleAccent}</span>
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-brand-100 sm:text-xl">{dict.hero.subtitle}</p>
@@ -45,7 +45,8 @@ export default async function HomePage({ params }) {
           <p className="mt-6 text-brand-100">
             {dict.hero.employerCta}{" "}
             <Link href={`/${lang}/publier`} className="font-bold text-sun-300 underline-offset-4 hover:underline">
-              {dict.hero.employerLink} →
+              {dict.hero.employerLink}
+              <ArrowRight className="ms-1 inline size-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
           </p>
         </div>

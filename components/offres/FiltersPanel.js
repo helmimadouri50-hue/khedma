@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import gouvernorats from "@/data/gouvernorats";
+import gouvernorats, { gouvernoratName } from "@/data/gouvernorats";
 import categories from "@/data/categories";
 import { PERKS, SALARY_STEPS, TYPES } from "@/lib/offres";
 
@@ -132,7 +132,7 @@ export default function FiltersPanel({ lang, filters, activeCount, t, labels }) 
             <select id="f-gouvernorat" name="gouvernorat" defaultValue={filters.gouvernorat} className={fieldClass}>
               <option value="">{labels.allTunisia}</option>
               {gouvernorats.map((g) => (
-                <option key={g.slug} value={g.slug}>{g.name}</option>
+                <option key={g.slug} value={g.slug}>{gouvernoratName(g, lang)}</option>
               ))}
             </select>
           </div>

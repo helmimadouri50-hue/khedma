@@ -35,7 +35,7 @@ export default async function CategoriePage({ params }) {
         href={`/${lang}/categories`}
         className="mb-5 inline-flex items-center gap-1.5 rounded-lg text-[15px] font-bold text-brand-700 hover:text-brand-900"
       >
-        <ArrowLeft className="size-4" aria-hidden="true" />
+        <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
         {t.title}
       </Link>
 

@@ -1,6 +1,7 @@
 // All interface texts in English.
 // Same keys as fr.js: if you add a key there, add it here too.
 const en = {
+  currency: "TND",
   meta: {
     title: "Khedma – Short-term and seasonal jobs in Tunisia",
     description:
@@ -15,8 +16,7 @@ const en = {
     publishShort: "Post",
     menu: "Menu",
     close: "Close",
-    language: "Français",
-    languageShort: "FR",
+    languageLabel: "Language",
     home: "Home",
   },
   hero: {

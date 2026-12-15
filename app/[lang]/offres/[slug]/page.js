@@ -19,10 +19,10 @@ import OffreGrid from "@/components/offres/OffreGrid";
 import PerkIcons from "@/components/offres/PerkIcons";
 import ShareButton from "@/components/offres/ShareButton";
 import { getCategorie } from "@/data/categories";
-import { getGouvernorat } from "@/data/gouvernorats";
+import { getGouvernorat, gouvernoratName } from "@/data/gouvernorats";
 import { site } from "@/data/site";
 import { addDays, formatDay, formatHour, startLabel, timeAgo, todayInTunisia } from "@/lib/dates";
-import { formatDuree, formatSalaire } from "@/lib/format";
+import { formatDuree, formatSalaire, listSeparator } from "@/lib/format";
 import { getDictionary, locales } from "@/lib/i18n";
 import { getAllOffres, getOffreBySlug, getSimilarOffres, getStatus } from "@/lib/offres";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -66,14 +66,14 @@ export default async function OffrePage({ params }) {
   // Début : la date exacte, et "Dès demain" en plus si c'est aujourd'hui ou demain.
   const today = todayInTunisia(now);
   const startDate = offre.heureDebut
-    ? `${formatDay(offre.dateDebut, lang)}, ${formatHour(offre.heureDebut, lang)}`
+    ? `${formatDay(offre.dateDebut, lang)}${listSeparator(lang)}${formatHour(offre.heureDebut, lang)}`
     : formatDay(offre.dateDebut, lang);
   const startSoon = offre.dateDebut === today || offre.dateDebut === addDays(today, 1);
   const startHint = startSoon ? startLabel(offre, dict.time, lang, now) : null;
 
   const facts = [
     { icon: Wallet, label: t.salary, value: formatSalaire(offre.salaire, dict, lang), strong: true, wide: true },
-    { icon: MapPin, label: t.place, value: `${offre.ville}, ${gouvernorat?.name}` },
+    { icon: MapPin, label: t.place, value: `${offre.ville}${listSeparator(lang)}${gouvernoratName(gouvernorat, lang)}` },
     { icon: CalendarDays, label: t.start, value: startDate, sub: startHint, highlight: true },
     { icon: Clock, label: t.duration, value: formatDuree(offre.duree, dict), sub: dict.types[offre.type] },
     { icon: Tag, label: t.category, value: categorie?.name[lang] },
@@ -86,7 +86,7 @@ export default async function OffrePage({ params }) {
         href={`/${lang}/offres`}
         className="mb-5 inline-flex items-center gap-1.5 rounded-lg text-[15px] font-bold text-brand-700 hover:text-brand-900"
       >
-        <ArrowLeft className="size-4" aria-hidden="true" />
+        <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
         {t.back}
       </Link>
 
@@ -113,7 +113,8 @@ export default async function OffrePage({ params }) {
         <article className="space-y-6">
           <header className="space-y-3">
             <Badges offre={offre} dict={dict} now={now} showStudents />
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+            {/* dir="auto" : le texte de l'employeur garde son sens de lecture (français dans la page arabe) */}
+            <h1 dir="auto" className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
               {offre.titre}
             </h1>
             <p className="text-slate-600">
@@ -145,7 +146,7 @@ export default async function OffrePage({ params }) {
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
             <h2 className="mb-3 text-xl font-bold text-slate-900">{t.description}</h2>
-            <p className="whitespace-pre-line text-[17px] leading-relaxed text-slate-700">{offre.description}</p>
+            <p dir="auto" className="whitespace-pre-line text-[17px] leading-relaxed text-slate-700">{offre.description}</p>
 
             <h3 className="mb-2 mt-6 font-bold text-slate-900">{t.perks}</h3>
             {offre.avantages.length > 0 ? (
@@ -158,7 +159,7 @@ export default async function OffrePage({ params }) {
               <span className="inline-flex items-center gap-1">
                 <Hash className="size-4" aria-hidden="true" />
                 {t.reference}
-                {lang === "fr" ? " : " : ": "}
+                {lang === "en" ? ": " : " : "}
                 {offre.id}
               </span>
               <span>{t.validUntil(formatDay(offre.dateExpiration, lang, { withWeekday: false }))}</span>

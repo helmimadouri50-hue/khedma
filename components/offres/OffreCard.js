@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { CalendarDays, Clock, MapPin } from "lucide-react";
-import { getGouvernorat } from "@/data/gouvernorats";
+import { getGouvernorat, gouvernoratName } from "@/data/gouvernorats";
 import { startLabel, timeAgo } from "@/lib/dates";
-import { formatDuree, formatSalaire } from "@/lib/format";
+import { formatDuree, formatSalaire, listSeparator } from "@/lib/format";
 import Badges from "./Badges";
 import ContactButtons from "./ContactButtons";
 import PerkIcons from "./PerkIcons";
@@ -25,19 +25,22 @@ export default function OffreCard({ offre, lang, dict, now }) {
       <div>
         <h3 className="text-lg font-bold leading-snug text-slate-900">
           <Link
+            dir="auto"
             href={`/${lang}/offres/${offre.slug}`}
             className="after:absolute after:inset-0 after:rounded-2xl hover:text-brand-700 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-brand-500"
           >
             {offre.titre}
           </Link>
         </h3>
-        <p className="text-sm text-slate-500">{offre.employeur}</p>
+        <p dir="auto" className="text-sm text-slate-500">{offre.employeur}</p>
       </div>
 
       <ul className="space-y-1.5 text-[15px] text-slate-700">
         <li className="flex items-center gap-2">
           <MapPin className="size-4 shrink-0 text-brand-500" aria-hidden="true" />
-          {offre.ville}, {gouvernorat?.name}
+          {offre.ville}
+          {listSeparator(lang)}
+          {gouvernoratName(gouvernorat, lang)}
         </li>
         <li className="flex items-center gap-2">
           <CalendarDays className="size-4 shrink-0 text-brand-500" aria-hidden="true" />

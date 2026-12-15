@@ -6,10 +6,10 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { CalendarDays, CircleCheck, Clock, MapPin, MessageCircle, Send } from "lucide-react";
 import categories from "@/data/categories";
-import gouvernorats, { getGouvernorat } from "@/data/gouvernorats";
+import gouvernorats, { getGouvernorat, gouvernoratName } from "@/data/gouvernorats";
 import { site } from "@/data/site";
 import { formatDay, formatHour, todayInTunisia } from "@/lib/dates";
-import { formatDuree, formatPhone, formatSalaire } from "@/lib/format";
+import { formatDuree, formatPhone, formatSalaire, listSeparator } from "@/lib/format";
 import { getDictionary, locales } from "@/lib/i18n";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -79,8 +79,8 @@ function buildMessage(v, t, dict, lang) {
     `${m.titre} : ${v.titre}`,
     `${m.categorie} : ${categories.find((c) => c.slug === v.categorie)?.name[lang]}`,
     `${m.type} : ${dict.types[v.type]}`,
-    `${m.lieu} : ${v.ville} (${getGouvernorat(v.gouvernorat)?.name})`,
-    `${m.debut} : ${formatDay(v.dateDebut, lang)}${v.heureDebut ? `, ${formatHour(v.heureDebut, lang)}` : ""}`,
+    `${m.lieu} : ${v.ville} (${gouvernoratName(getGouvernorat(v.gouvernorat), lang)})`,
+    `${m.debut} : ${formatDay(v.dateDebut, lang)}${v.heureDebut ? `${listSeparator(lang)}${formatHour(v.heureDebut, lang)}` : ""}`,
     `${m.duree} : ${formatDuree({ valeur: v.dureeValeur, unite: v.dureeUnite }, dict)}`,
     `${m.salaire} : ${formatSalaire({ montant: v.salaire, unite: v.salaireUnite }, dict, lang)}`,
   ];
@@ -98,9 +98,9 @@ function buildMessage(v, t, dict, lang) {
     // Pas d'emoji ici : le lien wa.me les transforme parfois en "�".
     `${m.consent}`
   );
-  // En anglais, pas d'espace avant les deux-points.
+  // En anglais, pas d'espace avant les deux-points (en français et en arabe, on garde " : ").
   const text = lines.join("\n");
-  return lang === "fr" ? text : text.replace(/ :(?=\s|$)/gm, ":");
+  return lang === "en" ? text.replace(/ :(?=\s|$)/gm, ":") : text;
 }
 
 export default function PublierForm({ lang }) {
@@ -226,7 +226,7 @@ export default function PublierForm({ lang }) {
               <select id="gouvernorat" {...register("gouvernorat")} {...a11y("gouvernorat")} className={cls("gouvernorat")}>
                 <option value="">{f.select}</option>
                 {gouvernorats.map((g) => (
-                  <option key={g.slug} value={g.slug}>{g.name}</option>
+                  <option key={g.slug} value={g.slug}>{gouvernoratName(g, lang)}</option>
                 ))}
               </select>
             </Field>
@@ -360,7 +360,7 @@ export default function PublierForm({ lang }) {
         <Preview values={values} dict={dict} lang={lang} />
         <div className="rounded-2xl bg-sun-50 p-5">
           <p className="mb-2 font-bold text-slate-900">{t.rulesTitle}</p>
-          <ul className="list-disc space-y-1 pl-5 text-[15px] text-slate-700">
+          <ul className="list-disc space-y-1 ps-5 text-[15px] text-slate-700">
             {t.rules.map((rule) => (
               <li key={rule}>{rule}</li>
             ))}
@@ -396,7 +396,7 @@ function Preview({ values: v, dict, lang }) {
   const salary =
     Number(v.salaire) > 0
       ? formatSalaire({ montant: Number(v.salaire), unite: v.salaireUnite }, dict, lang)
-      : `— ${lang === "fr" ? "DT" : "TND"}`;
+      : `— ${dict.currency}`;
 
   return (
     <div>
@@ -418,7 +418,7 @@ function Preview({ values: v, dict, lang }) {
             <ul className="space-y-1.5 text-[15px] text-slate-700">
               <li className="flex items-center gap-2">
                 <MapPin className="size-4 text-brand-500" aria-hidden="true" />
-                {[v.ville, gouvernorat?.name].filter(Boolean).join(", ") || "…"}
+                {[v.ville, gouvernoratName(gouvernorat, lang)].filter(Boolean).join(listSeparator(lang)) || "…"}
               </li>
               <li className="flex items-center gap-2">
                 <CalendarDays className="size-4 text-brand-500" aria-hidden="true" />

@@ -14,7 +14,7 @@ export default function SectionHeader({ title, subtitle, link }) {
           className="inline-flex items-center gap-1 rounded-lg text-[15px] font-bold text-brand-700 hover:text-brand-900"
         >
           {link.label}
-          <ArrowRight className="size-4" aria-hidden="true" />
+          <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
         </Link>
       )}
     </div>

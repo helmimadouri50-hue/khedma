@@ -21,7 +21,7 @@ export default async function ContactPage({ params }) {
 
       <div className="bg-zellij mt-6 rounded-2xl bg-brand-700 p-6 text-white sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-wide text-brand-200">WhatsApp</p>
-        <p className="mt-1 text-3xl font-extrabold">{formatPhone(site.adminWhatsapp)}</p>
+        <p dir="ltr" className="mt-1 text-3xl font-extrabold rtl:text-right">{formatPhone(site.adminWhatsapp)}</p>
         <a
           href={whatsappLink(site.adminWhatsapp, dict.whatsappMessages.contact)}
           target="_blank"

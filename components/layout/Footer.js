@@ -58,7 +58,7 @@ export default function Footer({ lang, dict }) {
             className="inline-flex items-center gap-2 rounded-xl bg-wa-600 px-4 py-2.5 text-[15px] font-bold text-white hover:bg-wa-700"
           >
             <MessageCircle className="size-5" aria-hidden="true" />
-            {formatPhone(site.adminWhatsapp)}
+            <span dir="ltr">{formatPhone(site.adminWhatsapp)}</span>
           </a>
         </div>
       </div>

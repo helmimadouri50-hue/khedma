@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { X } from "lucide-react";
 import { getCategorie } from "@/data/categories";
-import { getGouvernorat } from "@/data/gouvernorats";
+import { getGouvernorat, gouvernoratName } from "@/data/gouvernorats";
 import { offresHref } from "@/lib/offres";
 
 // Les filtres actifs, affichés en pastilles. Un clic sur une pastille retire ce filtre.
@@ -9,11 +9,11 @@ export default function ActiveFilters({ lang, filters, dict }) {
   const chips = [];
   const add = (label, change) => chips.push({ label, href: offresHref(lang, filters, change) });
 
-  if (filters.q) add(lang === "fr" ? `« ${filters.q} »` : `“${filters.q}”`, { q: "" });
-  if (filters.gouvernorat) add(getGouvernorat(filters.gouvernorat)?.name, { gouvernorat: "" });
+  if (filters.q) add(lang === "en" ? `“${filters.q}”` : `« ${filters.q} »`, { q: "" });
+  if (filters.gouvernorat) add(gouvernoratName(getGouvernorat(filters.gouvernorat), lang), { gouvernorat: "" });
   if (filters.categorie) add(getCategorie(filters.categorie)?.name[lang], { categorie: "" });
   if (filters.type) add(dict.types[filters.type], { type: "" });
-  if (filters.salaireMin) add(`≥ ${filters.salaireMin} ${lang === "fr" ? "DT" : "TND"} ${dict.salaryUnits.jour}`, { salaireMin: 0 });
+  if (filters.salaireMin) add(`≥ ${filters.salaireMin} ${dict.currency} ${dict.salaryUnits.jour}`, { salaireMin: 0 });
   for (const perk of filters.avantages) {
     add(dict.perks[perk], { avantages: filters.avantages.filter((p) => p !== perk) });
   }
@@ -31,7 +31,7 @@ export default function ActiveFilters({ lang, filters, dict }) {
           key={chip.href + chip.label}
           href={chip.href}
           scroll={false}
-          className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 py-1.5 pl-3 pr-2 text-sm font-semibold text-brand-800 hover:bg-brand-100"
+          className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 py-1.5 ps-3 pe-2 text-sm font-semibold text-brand-800 hover:bg-brand-100"
         >
           {chip.label}
           <X className="size-4" aria-hidden="true" />

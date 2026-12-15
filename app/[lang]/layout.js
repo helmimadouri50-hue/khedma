@@ -3,7 +3,7 @@ import "@fontsource-variable/cairo";
 import "../globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { getDictionary, hasLocale, locales } from "@/lib/i18n";
+import { getDictionary, getDirection, hasLocale, locales } from "@/lib/i18n";
 import { site } from "@/data/site";
 
 // Next.js prépare une version de chaque page pour chaque langue : /fr et /en.
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
     metadataBase: new URL(site.url),
     title: { default: dict.meta.title, template: "%s · Khedma" },
     description: dict.meta.description,
-    openGraph: { siteName: "Khedma", locale: lang === "fr" ? "fr_TN" : "en_GB", type: "website" },
+    openGraph: { siteName: "Khedma", locale: { fr: "fr_TN", en: "en_GB", ar: "ar_TN" }[lang], type: "website" },
   };
 }
 
@@ -34,13 +34,13 @@ export default async function RootLayout({ children, params }) {
   const dict = getDictionary(lang);
 
   return (
-    <html lang={lang}>
+    <html lang={lang} dir={getDirection(lang)}>
       {/* has-[[data-contact-bar]] : si la page contient la barre de contact fixe (page détail mobile),
           on ajoute de l'espace en bas pour qu'elle ne cache pas le footer. */}
       <body className="flex min-h-screen flex-col antialiased has-[[data-contact-bar]]:pb-20 lg:has-[[data-contact-bar]]:pb-0">
         <a
           href="#contenu"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow"
         >
           {dict.common.skip}
         </a>
