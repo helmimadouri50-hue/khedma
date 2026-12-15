@@ -18,6 +18,9 @@
 // - avantages   : "loge" | "nourri" | "transport"
 // - statut      : "active" | "pourvue"
 // - Les dates sont au format "AAAA-MM-JJ".
+// - position : { lat, lng } du lieu de travail (facultatif).
+//   Ouvre le lien Google Maps envoyé par l'employeur : les deux nombres sont dans l'adresse.
+//   Sans position, la distance est calculée depuis le chef-lieu du gouvernorat (approximatif).
 
 const offres = [
   {
@@ -28,6 +31,7 @@ const offres = [
     type: "journalier",
     gouvernorat: "nabeul",
     ville: "Hammamet",
+    position: { lat: 36.4167, lng: 10.6 },
     salaire: { montant: 60, unite: "jour" },
     duree: { valeur: 1, unite: "jour" },
     dateDebut: "2026-12-19",
@@ -52,6 +56,7 @@ const offres = [
     type: "saisonnier",
     gouvernorat: "sfax",
     ville: "Agareb",
+    position: { lat: 34.7417, lng: 10.5281 },
     salaire: { montant: 35, unite: "jour" },
     duree: { valeur: 6, unite: "semaine" },
     dateDebut: "2026-12-16",
@@ -76,6 +81,7 @@ const offres = [
     type: "journalier",
     gouvernorat: "ariana",
     ville: "Ennasr",
+    position: { lat: 36.858, lng: 10.164 },
     salaire: { montant: 70, unite: "forfait" },
     duree: { valeur: 1, unite: "jour" },
     dateDebut: "2026-12-15",
@@ -100,6 +106,7 @@ const offres = [
     type: "hebdomadaire",
     gouvernorat: "tunis",
     ville: "La Marsa",
+    position: { lat: 36.8782, lng: 10.3247 },
     salaire: { montant: 45, unite: "jour" },
     duree: { valeur: 2, unite: "mois" },
     dateDebut: "2026-12-19",
@@ -124,6 +131,7 @@ const offres = [
     type: "mensuel",
     gouvernorat: "sousse",
     ville: "Sousse Khezama",
+    position: { lat: 35.844, lng: 10.605 },
     salaire: { montant: 850, unite: "mois" },
     duree: { valeur: 3, unite: "mois" },
     dateDebut: "2027-01-02",
@@ -147,6 +155,7 @@ const offres = [
     type: "journalier",
     gouvernorat: "sfax",
     ville: "Sfax Ville",
+    position: { lat: 34.7398, lng: 10.76 },
     salaire: { montant: 50, unite: "jour" },
     duree: { valeur: 2, unite: "jour" },
     dateDebut: "2026-12-30",
@@ -171,6 +180,7 @@ const offres = [
     type: "hebdomadaire",
     gouvernorat: "tunis",
     ville: "El Menzah",
+    position: { lat: 36.845, lng: 10.18 },
     salaire: { montant: 25, unite: "heure" },
     duree: { valeur: 5, unite: "mois" },
     dateDebut: "2027-01-05",
@@ -194,6 +204,7 @@ const offres = [
     type: "hebdomadaire",
     gouvernorat: "ben-arous",
     ville: "Ezzahra",
+    position: { lat: 36.743, lng: 10.31 },
     salaire: { montant: 40, unite: "jour" },
     duree: { valeur: 1, unite: "mois" },
     dateDebut: "2026-12-17",
@@ -218,6 +229,7 @@ const offres = [
     type: "journalier",
     gouvernorat: "monastir",
     ville: "Ksar Hellal",
+    position: { lat: 35.643, lng: 10.89 },
     salaire: { montant: 45, unite: "jour" },
     duree: { valeur: 3, unite: "semaine" },
     dateDebut: "2026-12-15",
@@ -242,6 +254,7 @@ const offres = [
     type: "saisonnier",
     gouvernorat: "medenine",
     ville: "Djerba Midoun",
+    position: { lat: 33.809, lng: 10.995 },
     salaire: { montant: 1100, unite: "mois" },
     duree: { valeur: 1, unite: "saison" },
     dateDebut: "2027-05-15",
@@ -265,6 +278,7 @@ const offres = [
     type: "saisonnier",
     gouvernorat: "kairouan",
     ville: "Kairouan Médina",
+    position: { lat: 35.681, lng: 10.101 },
     salaire: { montant: 700, unite: "mois" },
     duree: { valeur: 2, unite: "mois" },
     dateDebut: "2027-01-15",
@@ -288,6 +302,7 @@ const offres = [
     type: "journalier",
     gouvernorat: "tunis",
     ville: "Tunis Centre",
+    position: { lat: 36.799, lng: 10.185 },
     salaire: { montant: 40, unite: "jour" },
     duree: { valeur: 1, unite: "semaine" },
     dateDebut: "2026-12-08",
