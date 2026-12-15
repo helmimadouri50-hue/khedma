@@ -61,3 +61,43 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Drapeau tunisien : il ondule doucement et un reflet passe dessus */
+.flag-wave {
+  transform-origin: left center;
+  animation: flag-wave 3s ease-in-out infinite;
+}
+@keyframes flag-wave {
+  0%,
+  100% {
+    transform: perspective(90px) rotateY(0deg) skewY(0deg);
+  }
+  50% {
+    transform: perspective(90px) rotateY(-16deg) skewY(2deg);
+  }
+}
+.flag-shine {
+  animation: flag-shine 3s ease-in-out infinite;
+}
+@keyframes flag-shine {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(170px);
+  }
+}
+/* Si l'utilisateur a demandé moins d'animations dans son téléphone : on les coupe */
+@media (prefers-reduced-motion: reduce) {
+  .flag-wave,
+  .flag-shine {
+    animation: none;
+  }
+}
+
+/* En arabe, l'espacement entre les lettres casse les liaisons : on l'annule */
+[dir="rtl"] .tracking-tight,
+[dir="rtl"] .tracking-wide,
+[dir="rtl"] .tracking-wider {
+  letter-spacing: 0;
+}
