@@ -16,10 +16,10 @@ export default async function ContactPage({ params }) {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{t.title}</h1>
-      <p className="mt-2 text-lg text-slate-600">{t.subtitle}</p>
+      <h1 className="display text-4xl text-ink sm:text-5xl">{t.title}</h1>
+      <p className="mt-2 text-lg text-ink-soft">{t.subtitle}</p>
 
-      <div className="bg-zellij mt-6 rounded-2xl bg-brand-700 p-6 text-white sm:p-8">
+      <div className="bg-zellij mt-6 rounded-[24px] bg-brand-700 p-6 text-white sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-wide text-brand-200">WhatsApp</p>
         <p dir="ltr" className="mt-1 text-3xl font-extrabold rtl:text-right">{formatPhone(site.adminWhatsapp)}</p>
         <a
@@ -33,16 +33,16 @@ export default async function ContactPage({ params }) {
         </a>
       </div>
 
-      <h2 className="mb-4 mt-10 text-2xl font-extrabold text-slate-900">{t.faqTitle}</h2>
+      <h2 className="mb-4 mt-10 text-2xl font-extrabold text-ink">{t.faqTitle}</h2>
       {/* <details> : une question qui s'ouvre au clic, sans JavaScript. */}
       <div className="space-y-3">
         {t.faq.map((item) => (
-          <details key={item.q} className="group rounded-2xl border border-slate-200 bg-white">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 font-bold text-slate-900">
+          <details key={item.q} className="group rounded-[24px] border border-hairline bg-white">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 font-bold text-ink">
               {item.q}
               <ChevronDown className="size-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true" />
             </summary>
-            <p className="px-5 pb-5 text-slate-700">{item.a}</p>
+            <p className="px-5 pb-5 text-ink">{item.a}</p>
           </details>
         ))}
       </div>

@@ -41,8 +41,8 @@ export default async function OffresPage({ params, searchParams }) {
     <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">{t.title}</h1>
-          <p className="mt-1 text-slate-600" aria-live="polite">
+          <h1 className="display text-4xl text-ink sm:text-5xl">{t.title}</h1>
+          <p className="mt-1 text-ink-soft" aria-live="polite">
             {t.results(results.length)}
           </p>
         </div>
@@ -83,10 +83,10 @@ export default async function OffresPage({ params, searchParams }) {
               autoNear={sp.proche === "1"}
             />
           ) : (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+            <div className="rounded-[24px] border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
               <SearchX className="mx-auto mb-3 size-10 text-slate-400" aria-hidden="true" />
-              <p className="text-lg font-bold text-slate-900">{t.noResultsTitle}</p>
-              <p className="mt-1 text-slate-600">{t.noResultsText}</p>
+              <p className="text-lg font-bold text-ink">{t.noResultsTitle}</p>
+              <p className="mt-1 text-ink-soft">{t.noResultsText}</p>
               <Link
                 href={`/${lang}/offres`}
                 className="mt-5 inline-flex rounded-xl bg-brand-600 px-5 py-3 font-bold text-white hover:bg-brand-700"

@@ -135,10 +135,10 @@ export default function PublierForm({ lang, online = false }) {
 
   if (saved) {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center sm:p-10" role="status">
+      <div className="rounded-[24px] border border-emerald-200 bg-emerald-50 p-6 text-center sm:p-10" role="status">
         <CircleCheck className="mx-auto mb-3 size-12 text-emerald-600" aria-hidden="true" />
-        <h2 className="text-2xl font-extrabold text-slate-900">{o.sentTitle}</h2>
-        <p className="mx-auto mt-2 max-w-md text-slate-700">{o.sentText(saved.id)}</p>
+        <h2 className="text-2xl font-extrabold text-ink">{o.sentTitle}</h2>
+        <p className="mx-auto mt-2 max-w-md text-ink">{o.sentText(saved.id)}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a
             href={saved.link}
@@ -163,10 +163,10 @@ export default function PublierForm({ lang, online = false }) {
 
   if (sentLink) {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center sm:p-10" role="status">
+      <div className="rounded-[24px] border border-emerald-200 bg-emerald-50 p-6 text-center sm:p-10" role="status">
         <CircleCheck className="mx-auto mb-3 size-12 text-emerald-600" aria-hidden="true" />
-        <h2 className="text-2xl font-extrabold text-slate-900">{t.sentTitle}</h2>
-        <p className="mx-auto mt-2 max-w-md text-slate-700">{t.sentText}</p>
+        <h2 className="text-2xl font-extrabold text-ink">{t.sentTitle}</h2>
+        <p className="mx-auto mt-2 max-w-md text-ink">{t.sentText}</p>
         <a
           href={sentLink}
           target="_blank"
@@ -181,7 +181,7 @@ export default function PublierForm({ lang, online = false }) {
   }
 
   const input =
-    "h-12 w-full rounded-xl border bg-white px-3.5 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2";
+    "h-12 w-full rounded-xl border bg-white px-3.5 text-base text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2";
   const ok = "border-slate-300 focus:border-brand-500 focus:ring-brand-200";
   const bad = "border-red-500 focus:border-red-500 focus:ring-red-200";
   const cls = (name, extra = "") => `${input} ${errors[name] ? bad : ok} ${extra}`;
@@ -194,8 +194,8 @@ export default function PublierForm({ lang, online = false }) {
     <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
         {/* LA MISSION */}
-        <fieldset className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-          <legend className="px-1 text-lg font-extrabold text-slate-900">{t.sections.mission}</legend>
+        <fieldset className="space-y-4 rounded-[24px] border border-hairline bg-white p-5 sm:p-6">
+          <legend className="px-1 text-lg font-extrabold text-ink">{t.sections.mission}</legend>
           <Field id="titre" label={f.titre} error={errors.titre}>
             <input id="titre" {...register("titre")} {...a11y("titre")} placeholder={f.titrePlaceholder} className={cls("titre")} />
           </Field>
@@ -230,8 +230,8 @@ export default function PublierForm({ lang, online = false }) {
         </fieldset>
 
         {/* LIEU ET DATES */}
-        <fieldset className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-          <legend className="px-1 text-lg font-extrabold text-slate-900">{t.sections.place}</legend>
+        <fieldset className="space-y-4 rounded-[24px] border border-hairline bg-white p-5 sm:p-6">
+          <legend className="px-1 text-lg font-extrabold text-ink">{t.sections.place}</legend>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field id="gouvernorat" label={f.gouvernorat} error={errors.gouvernorat}>
               <select id="gouvernorat" {...register("gouvernorat")} {...a11y("gouvernorat")} className={cls("gouvernorat")}>
@@ -284,7 +284,7 @@ export default function PublierForm({ lang, online = false }) {
                     setPosition(null);
                     setPositionStatus("idle");
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-bold text-slate-600 hover:bg-white"
+                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-bold text-ink-soft hover:bg-white"
                 >
                   <X className="size-4" aria-hidden="true" />
                   {f.removePosition}
@@ -305,7 +305,7 @@ export default function PublierForm({ lang, online = false }) {
                 {positionStatus === "loading" ? dict.geo.locating : f.sharePosition}
               </button>
             )}
-            <p className="text-sm text-slate-600">{f.positionHint}</p>
+            <p className="text-sm text-ink-soft">{f.positionHint}</p>
             {["denied", "error", "unsupported"].includes(positionStatus) && (
               <p role="alert" className="text-sm font-semibold text-sun-800">{dict.geo[positionStatus]}</p>
             )}
@@ -313,8 +313,8 @@ export default function PublierForm({ lang, online = false }) {
         </fieldset>
 
         {/* RÉMUNÉRATION */}
-        <fieldset className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-          <legend className="px-1 text-lg font-extrabold text-slate-900">{t.sections.pay}</legend>
+        <fieldset className="space-y-4 rounded-[24px] border border-hairline bg-white p-5 sm:p-6">
+          <legend className="px-1 text-lg font-extrabold text-ink">{t.sections.pay}</legend>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field id="salaire" label={f.salaire} error={errors.salaire}>
               <input
@@ -336,12 +336,12 @@ export default function PublierForm({ lang, online = false }) {
             </Field>
           </div>
           <fieldset>
-            <legend className="mb-2 text-sm font-bold text-slate-700">{f.avantages}</legend>
+            <legend className="mb-2 text-sm font-bold text-ink">{f.avantages}</legend>
             <div className="flex flex-wrap gap-2">
               {PERKS.map((perk) => (
                 <label
                   key={perk}
-                  className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 px-4 py-2.5 text-[15px] font-semibold text-slate-800 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50"
+                  className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 px-4 py-2.5 text-[15px] font-semibold text-ink has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50"
                 >
                   <input type="checkbox" value={perk} {...register("avantages")} className="size-4 accent-brand-600" />
                   {dict.perks[perk]}
@@ -350,11 +350,11 @@ export default function PublierForm({ lang, online = false }) {
             </div>
           </fieldset>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <label className="flex cursor-pointer items-center gap-2.5 text-[15px] font-semibold text-slate-800">
+            <label className="flex cursor-pointer items-center gap-2.5 text-[15px] font-semibold text-ink">
               <input type="checkbox" {...register("etudiants")} className="size-5 accent-brand-600" />
               {f.etudiants}
             </label>
-            <label className="flex cursor-pointer items-center gap-2.5 text-[15px] font-semibold text-slate-800">
+            <label className="flex cursor-pointer items-center gap-2.5 text-[15px] font-semibold text-ink">
               <input type="checkbox" {...register("urgent")} className="size-5 accent-sun-600" />
               {f.urgent}
             </label>
@@ -362,8 +362,8 @@ export default function PublierForm({ lang, online = false }) {
         </fieldset>
 
         {/* COORDONNÉES */}
-        <fieldset className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-          <legend className="px-1 text-lg font-extrabold text-slate-900">{t.sections.contact}</legend>
+        <fieldset className="space-y-4 rounded-[24px] border border-hairline bg-white p-5 sm:p-6">
+          <legend className="px-1 text-lg font-extrabold text-ink">{t.sections.contact}</legend>
           <Field id="employeur" label={f.employeur} error={errors.employeur}>
             <input id="employeur" {...register("employeur")} {...a11y("employeur")} placeholder={f.employeurPlaceholder} className={cls("employeur")} />
           </Field>
@@ -379,12 +379,12 @@ export default function PublierForm({ lang, online = false }) {
               className={cls("telephone")}
             />
           </Field>
-          <label className="flex cursor-pointer items-center gap-2.5 text-[15px] font-semibold text-slate-800">
+          <label className="flex cursor-pointer items-center gap-2.5 text-[15px] font-semibold text-ink">
             <input type="checkbox" {...register("whatsappSame")} className="size-5 accent-brand-600" />
             {f.whatsappSame}
           </label>
           <div>
-            <label className="flex cursor-pointer items-start gap-2.5 text-[15px] text-slate-800">
+            <label className="flex cursor-pointer items-start gap-2.5 text-[15px] text-ink">
               <input type="checkbox" {...register("consent")} {...a11y("consent")} className="mt-0.5 size-5 shrink-0 accent-brand-600" />
               {f.consent}
             </label>
@@ -407,7 +407,7 @@ export default function PublierForm({ lang, online = false }) {
             )}
             {online ? (isSubmitting ? o.sending : o.submit) : t.submit}
           </button>
-          <p className="text-center text-sm text-slate-500">{online ? o.submitHint : t.submitHint}</p>
+          <p className="text-center text-sm text-ink-soft">{online ? o.submitHint : t.submitHint}</p>
           {failure && (
             <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-[15px] text-red-800">
               <p className="font-semibold">{failure.code === "busy" ? o.busyText : o.errorText}</p>
@@ -428,9 +428,9 @@ export default function PublierForm({ lang, online = false }) {
       {/* APERÇU EN DIRECT */}
       <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
         <Preview values={values} dict={dict} lang={lang} />
-        <div className="rounded-2xl bg-sun-50 p-5">
-          <p className="mb-2 font-bold text-slate-900">{t.rulesTitle}</p>
-          <ul className="list-disc space-y-1 ps-5 text-[15px] text-slate-700">
+        <div className="rounded-[24px] bg-sun-50 p-5">
+          <p className="mb-2 font-bold text-ink">{t.rulesTitle}</p>
+          <ul className="list-disc space-y-1 ps-5 text-[15px] text-ink">
             {t.rules.map((rule) => (
               <li key={rule}>{rule}</li>
             ))}
@@ -445,7 +445,7 @@ export default function PublierForm({ lang, online = false }) {
 function Field({ id, label, error, children }) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-bold text-slate-700">
+      <label htmlFor={id} className="block text-sm font-bold text-ink">
         {label}
       </label>
       {children}
@@ -470,10 +470,10 @@ function Preview({ values: v, dict, lang }) {
 
   return (
     <div>
-      <p className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">{t.preview}</p>
-      <div className="space-y-3 rounded-2xl border-2 border-dashed border-brand-200 bg-white p-5" aria-live="polite">
+      <p className="mb-2 text-sm font-bold uppercase tracking-wide text-ink-soft">{t.preview}</p>
+      <div className="space-y-3 rounded-[24px] border-2 border-dashed border-brand-200 bg-white p-5" aria-live="polite">
         {isEmpty ? (
-          <p className="py-8 text-center text-slate-500">{t.previewEmpty}</p>
+          <p className="py-8 text-center text-ink-soft">{t.previewEmpty}</p>
         ) : (
           <>
             {v.urgent && (
@@ -482,10 +482,10 @@ function Preview({ values: v, dict, lang }) {
               </span>
             )}
             <div>
-              <p className="text-lg font-bold leading-snug text-slate-900">{v.titre || "…"}</p>
-              <p className="text-sm text-slate-500">{v.employeur || "…"}</p>
+              <p className="text-lg font-bold leading-snug text-ink">{v.titre || "…"}</p>
+              <p className="text-sm text-ink-soft">{v.employeur || "…"}</p>
             </div>
-            <ul className="space-y-1.5 text-[15px] text-slate-700">
+            <ul className="space-y-1.5 text-[15px] text-ink">
               <li className="flex items-center gap-2">
                 <MapPin className="size-4 text-brand-500" aria-hidden="true" />
                 {[v.ville, gouvernoratName(gouvernorat, lang)].filter(Boolean).join(listSeparator(lang)) || "…"}

@@ -1,20 +1,21 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
+// Titre de section : grand et serré, avec un lien discret "Voir tout" à droite.
 export default function SectionHeader({ title, subtitle, link }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{title}</h2>
-        {subtitle && <p className="mt-1 text-slate-600">{subtitle}</p>}
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
+      <div className="max-w-2xl">
+        <h2 className="display text-[34px] text-ink sm:text-5xl">{title}</h2>
+        {subtitle && <p className="mt-3 text-lg text-ink-soft">{subtitle}</p>}
       </div>
       {link && (
         <Link
           href={link.href}
-          className="inline-flex items-center gap-1 rounded-lg text-[15px] font-bold text-brand-700 hover:text-brand-900"
+          className="inline-flex items-center gap-0.5 rounded-lg text-[17px] font-semibold text-brand-600 hover:underline"
         >
           {link.label}
-          <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+          <ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" />
         </Link>
       )}
     </div>

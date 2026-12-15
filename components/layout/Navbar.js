@@ -54,11 +54,11 @@ export default function Navbar({ lang, t }) {
         aria-current={code === lang ? "true" : undefined}
         className={
           mobile
-            ? `rounded-xl py-3 text-center text-base font-bold ${
-                code === lang ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-700"
+            ? `rounded-full py-3 text-center text-base font-semibold ${
+                code === lang ? "bg-ink text-white" : "bg-ground text-ink"
               }`
-            : `rounded-lg px-2.5 py-1.5 text-sm font-bold transition-colors ${
-                code === lang ? "bg-brand-600 text-white" : "text-slate-600 hover:bg-slate-100"
+            : `rounded-full px-2.5 py-1 text-[13px] font-semibold transition-colors ${
+                code === lang ? "bg-white text-ink shadow-sm" : "text-ink-soft hover:text-ink"
               }`
         }
       >
@@ -67,23 +67,21 @@ export default function Navbar({ lang, t }) {
     ));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+    <header className="sticky top-0 z-40 border-b border-hairline/80 bg-white/75 backdrop-blur-xl backdrop-saturate-150">
+      <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5">
         <div className="flex items-center gap-2.5">
           <Logo lang={lang} />
           <TunisiaFlag />
         </div>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-6 lg:flex">
           {links.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
-                className={`rounded-lg px-3 py-2 text-[15px] font-semibold transition-colors ${
-                  isActive(link.href)
-                    ? "bg-brand-50 text-brand-700"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                className={`rounded-md py-1 text-[15px] transition-colors ${
+                  isActive(link.href) ? "font-semibold text-ink" : "text-ink-soft hover:text-ink"
                 }`}
               >
                 {link.label}
@@ -96,14 +94,14 @@ export default function Navbar({ lang, t }) {
           <div
             role="group"
             aria-label={t.languageLabel}
-            className="hidden items-center rounded-xl border border-slate-200 p-0.5 sm:flex"
+            className="hidden items-center rounded-full bg-ground p-0.5 sm:flex"
           >
             {languageButtons(false)}
           </div>
 
           <Link
             href={`/${lang}/publier`}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-sun-500 px-3.5 py-2.5 text-sm font-bold text-brand-950 shadow-sm transition-colors hover:bg-sun-400 sm:px-4"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
           >
             <Plus className="size-4" aria-hidden="true" />
             <span className="xl:hidden">{t.publishShort}</span>
@@ -115,7 +113,7 @@ export default function Navbar({ lang, t }) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.close : t.menu}
-            className="flex size-11 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 lg:hidden"
+            className="flex size-11 items-center justify-center rounded-full text-ink hover:bg-ground lg:hidden"
           >
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
@@ -123,7 +121,7 @@ export default function Navbar({ lang, t }) {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-slate-200 bg-white lg:hidden">
+        <div id="mobile-menu" className="border-t border-hairline bg-white lg:hidden">
           <ul className="mx-auto max-w-6xl space-y-1 px-4 py-3">
             {links.map((link) => (
               <li key={link.href}>
@@ -131,15 +129,15 @@ export default function Navbar({ lang, t }) {
                   href={link.href}
                   onClick={() => setOpen(false)}
                   aria-current={isActive(link.href) ? "page" : undefined}
-                  className={`block rounded-xl px-4 py-3 text-base font-semibold ${
-                    isActive(link.href) ? "bg-brand-50 text-brand-700" : "text-slate-700 hover:bg-slate-100"
+                  className={`block rounded-2xl px-4 py-3.5 text-xl font-semibold ${
+                    isActive(link.href) ? "text-brand-600" : "text-ink hover:bg-ground"
                   }`}
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
-            <li className="border-t border-slate-100 pt-3">
+            <li className="border-t border-hairline pt-3">
               <div role="group" aria-label={t.languageLabel} className="grid grid-cols-3 gap-2">
                 {languageButtons(true)}
               </div>

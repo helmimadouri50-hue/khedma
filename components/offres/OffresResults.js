@@ -90,7 +90,7 @@ export default function OffresResults({ offres, lang, nowIso, autoNear = false, 
   return (
     <div className="space-y-4">
       {/* BARRE "PRÈS DE MOI" */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
+      <div className="rounded-[24px] border border-hairline bg-white p-3 sm:p-4">
         {!isActive ? (
           <div className="flex flex-wrap items-center gap-3">
             <button
@@ -106,7 +106,7 @@ export default function OffresResults({ offres, lang, nowIso, autoNear = false, 
               )}
               {status === "loading" ? t.locating : t.nearMe}
             </button>
-            <p className="flex items-center gap-1.5 text-sm text-slate-500">
+            <p className="flex items-center gap-1.5 text-sm text-ink-soft">
               <ShieldCheck className="size-4 shrink-0 text-emerald-600" aria-hidden="true" />
               {t.privacy}
             </p>
@@ -122,12 +122,12 @@ export default function OffresResults({ offres, lang, nowIso, autoNear = false, 
               <LocateFixed className="size-5" aria-hidden="true" />
               {t.sortedByDistance}
             </span>
-            <label className="flex items-center gap-2 text-sm font-semibold text-slate-600">
+            <label className="flex items-center gap-2 text-sm font-semibold text-ink-soft">
               {t.radius}
               <select
                 value={radius}
                 onChange={(e) => setRadius(e.target.value)}
-                className="h-10 rounded-xl border border-slate-300 bg-white px-3 text-[15px] font-semibold text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
+                className="h-10 rounded-xl border border-slate-300 bg-white px-3 text-[15px] font-semibold text-ink focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
               >
                 <option value="all">{t.any}</option>
                 {RADII.map((r) => (
@@ -140,7 +140,7 @@ export default function OffresResults({ offres, lang, nowIso, autoNear = false, 
             <button
               type="button"
               onClick={cancel}
-              className="ms-auto inline-flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-bold text-slate-500 hover:bg-slate-100"
+              className="ms-auto inline-flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-bold text-ink-soft hover:bg-ground"
             >
               <X className="size-4" aria-hidden="true" />
               {t.cancel}
@@ -150,7 +150,7 @@ export default function OffresResults({ offres, lang, nowIso, autoNear = false, 
       </div>
 
       {/* LISTE OU CARTE */}
-      <div role="group" aria-label={t.mapLabel} className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+      <div role="group" aria-label={t.mapLabel} className="inline-flex rounded-xl border border-hairline bg-white p-1">
         {[
           ["list", t.list, List],
           ["map", t.map, MapIcon],
@@ -161,7 +161,7 @@ export default function OffresResults({ offres, lang, nowIso, autoNear = false, 
             onClick={() => setView(value)}
             aria-pressed={view === value}
             className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-[15px] font-bold transition-colors ${
-              view === value ? "bg-brand-600 text-white" : "text-slate-600 hover:bg-slate-100"
+              view === value ? "bg-brand-600 text-white" : "text-ink-soft hover:bg-ground"
             }`}
           >
             <Icon className="size-4" aria-hidden="true" />
@@ -188,7 +188,7 @@ export default function OffresResults({ offres, lang, nowIso, autoNear = false, 
           ))}
         </ul>
       ) : (
-        <p className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center text-slate-600">
+        <p className="rounded-[24px] border border-dashed border-slate-300 bg-white px-6 py-10 text-center text-ink-soft">
           {t.noneInRadius}
         </p>
       )}

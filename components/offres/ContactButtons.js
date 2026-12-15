@@ -7,8 +7,8 @@ export default function ContactButtons({ offre, dict, size = "md", className = "
   const t = dict.card;
   const message = dict.whatsappMessages.candidate(offre);
   const base =
-    "relative z-10 inline-flex flex-1 items-center justify-center gap-2 rounded-xl font-bold transition-colors";
-  const sizes = size === "lg" ? "px-5 py-3.5 text-base" : "px-3 py-2.5 text-[15px]";
+    "relative z-10 inline-flex flex-1 items-center justify-center gap-2 rounded-full font-semibold transition-colors";
+  const sizes = size === "lg" ? "min-h-13 px-5 py-3 text-[17px]" : "min-h-11 px-3 py-2 text-[15px]";
 
   return (
     <div className={`flex gap-2 ${className}`}>
@@ -28,7 +28,7 @@ export default function ContactButtons({ offre, dict, size = "md", className = "
         <a
           href={telLink(offre.telephone)}
           aria-label={`${t.call} – ${offre.titre}`}
-          className={`${base} ${sizes} border-2 border-brand-600 text-brand-700 hover:bg-brand-50`}
+          className={`${base} ${sizes} bg-ground text-ink hover:bg-hairline`}
         >
           <Phone className="size-5" aria-hidden="true" />
           {t.call}

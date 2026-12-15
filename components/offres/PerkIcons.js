@@ -12,7 +12,7 @@ export default function PerkIcons({ perks, dict }) {
         return (
           <li
             key={perk}
-            className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700"
+            className="inline-flex items-center gap-1 rounded-full bg-ground px-2.5 py-1 text-[13px] font-medium text-ink-soft"
           >
             <Icon className="size-3.5" aria-hidden="true" />
             {dict.perks[perk]}

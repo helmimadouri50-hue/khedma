@@ -102,12 +102,12 @@ export default async function OffrePage({ params }) {
       </Link>
 
       {!isOpen && (
-        <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-sun-300 bg-sun-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-6 flex flex-col gap-3 rounded-[24px] border border-sun-300 bg-sun-50 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex gap-3">
             <TriangleAlert className="size-6 shrink-0 text-sun-700" aria-hidden="true" />
             <div>
-              <p className="font-bold text-slate-900">{status === "pourvue" ? t.filledTitle : t.expiredTitle}</p>
-              <p className="text-slate-700">{status === "pourvue" ? t.filledText : t.expiredText}</p>
+              <p className="font-bold text-ink">{status === "pourvue" ? t.filledTitle : t.expiredTitle}</p>
+              <p className="text-ink">{status === "pourvue" ? t.filledText : t.expiredText}</p>
             </div>
           </div>
           <Link
@@ -123,12 +123,12 @@ export default async function OffrePage({ params }) {
         {/* COLONNE PRINCIPALE */}
         <article className="space-y-6">
           <header className="space-y-3">
-            <Badges offre={offre} dict={dict} now={now} showStudents />
+            <Badges offre={offre} dict={dict} now={now} showStudents showVerified />
             {/* dir="auto" : le texte de l'employeur garde son sens de lecture (français dans la page arabe) */}
-            <h1 dir="auto" className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+            <h1 dir="auto" className="display text-4xl text-ink sm:text-5xl">
               {offre.titre}
             </h1>
-            <p className="text-slate-600">
+            <p className="text-ink-soft">
               {offre.employeur} · {t.published} {timeAgo(offre.publieLe, dict.time, now)}
             </p>
           </header>
@@ -137,18 +137,18 @@ export default async function OffrePage({ params }) {
             {facts.map(({ icon: Icon, label, value, sub, strong, wide, highlight }) => (
               <div
                 key={label}
-                className={`flex gap-3 rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 ${wide ? "col-span-2 sm:col-span-1" : ""}`}
+                className={`flex gap-3 rounded-[24px] border border-hairline bg-white p-3 sm:p-4 ${wide ? "col-span-2 sm:col-span-1" : ""}`}
               >
                 <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 sm:flex">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <dt className="text-sm text-slate-500">{label}</dt>
-                  <dd className={strong ? "text-xl font-extrabold text-brand-800" : "font-bold text-slate-900"}>
+                  <dt className="text-sm text-ink-soft">{label}</dt>
+                  <dd className={strong ? "text-xl font-extrabold text-brand-800" : "font-bold text-ink"}>
                     {value}
                   </dd>
                   {sub && (
-                    <dd className={`text-sm ${highlight ? "font-bold text-sun-700" : "text-slate-600"}`}>{sub}</dd>
+                    <dd className={`text-sm ${highlight ? "font-bold text-sun-700" : "text-ink-soft"}`}>{sub}</dd>
                   )}
                 </div>
               </div>
@@ -157,7 +157,7 @@ export default async function OffrePage({ params }) {
 
           {position && (
             <section className="space-y-3">
-              <h2 className="text-xl font-bold text-slate-900">{dict.geo.workplace}</h2>
+              <h2 className="text-xl font-bold text-ink">{dict.geo.workplace}</h2>
               <OffresMap
                 single
                 height={260}
@@ -176,25 +176,25 @@ export default async function OffrePage({ params }) {
                   <Navigation className="size-5 rtl:-scale-x-100" aria-hidden="true" />
                   {dict.geo.directions}
                 </a>
-                {position.approx && <p className="text-sm text-slate-500">{dict.geo.approx}</p>}
+                {position.approx && <p className="text-sm text-ink-soft">{dict.geo.approx}</p>}
               </div>
             </section>
           )}
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-            <h2 className="mb-3 text-xl font-bold text-slate-900">{t.description}</h2>
-            <p dir="auto" className="whitespace-pre-line text-[17px] leading-relaxed text-slate-700">
+          <section className="rounded-[24px] border border-hairline bg-white p-5 sm:p-6">
+            <h2 className="mb-3 text-xl font-bold text-ink">{t.description}</h2>
+            <p dir="auto" className="whitespace-pre-line text-[17px] leading-relaxed text-ink">
               {offre.description}
             </p>
 
-            <h3 className="mb-2 mt-6 font-bold text-slate-900">{t.perks}</h3>
+            <h3 className="mb-2 mt-6 font-bold text-ink">{t.perks}</h3>
             {offre.avantages.length > 0 ? (
               <PerkIcons perks={offre.avantages} dict={dict} />
             ) : (
-              <p className="text-slate-500">{t.noPerks}</p>
+              <p className="text-ink-soft">{t.noPerks}</p>
             )}
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-100 pt-4 text-sm text-slate-500">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-4 text-sm text-ink-soft">
               <span className="inline-flex items-center gap-1">
                 <Hash className="size-4" aria-hidden="true" />
                 {t.reference}
@@ -216,7 +216,7 @@ export default async function OffrePage({ params }) {
               href={whatsappLink(site.adminWhatsapp, dict.whatsappMessages.report(offre))}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[15px] font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+              className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[15px] font-bold text-ink-soft hover:bg-ground hover:text-ink"
             >
               <Flag className="size-4" aria-hidden="true" />
               {t.report}
@@ -227,19 +227,19 @@ export default async function OffrePage({ params }) {
         {/* COLONNE DE CONTACT */}
         <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
           {isOpen && (
-            <div className="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:block">
-              <p className="text-lg font-bold text-slate-900">{t.contactTitle}</p>
-              <p className="mb-4 mt-1 text-[15px] text-slate-600">{t.contactText}</p>
+            <div className="hidden rounded-[24px] border border-hairline bg-white p-5 lg:block">
+              <p className="text-lg font-bold text-ink">{t.contactTitle}</p>
+              <p className="mb-4 mt-1 text-[15px] text-ink-soft">{t.contactText}</p>
               <ContactButtons offre={offre} dict={dict} size="lg" className="flex-col" />
             </div>
           )}
 
-          <div className="rounded-2xl bg-sun-50 p-5">
-            <p className="mb-3 flex items-center gap-2 font-bold text-slate-900">
+          <div className="rounded-[24px] bg-sun-50 p-5">
+            <p className="mb-3 flex items-center gap-2 font-bold text-ink">
               <ShieldAlert className="size-5 text-sun-700" aria-hidden="true" />
               {t.safetyTitle}
             </p>
-            <ul className="space-y-2 text-[15px] text-slate-700">
+            <ul className="space-y-2 text-[15px] text-ink">
               {t.safety.map((tip) => (
                 <li key={tip} className="flex gap-2">
                   <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-sun-600" />
@@ -253,7 +253,7 @@ export default async function OffrePage({ params }) {
 
       {similar.length > 0 && (
         <section className="mt-12">
-          <h2 className="mb-5 text-2xl font-extrabold text-slate-900">{t.similar}</h2>
+          <h2 className="mb-5 text-2xl font-extrabold text-ink">{t.similar}</h2>
           <OffreGrid offres={similar} lang={lang} dict={dict} now={now} />
         </section>
       )}
@@ -262,7 +262,7 @@ export default async function OffrePage({ params }) {
       {isOpen && (
         <div
           data-contact-bar
-          className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 p-3 backdrop-blur lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-white/95 p-3 backdrop-blur lg:hidden"
         >
           <ContactButtons offre={offre} dict={dict} size="lg" className="mx-auto max-w-xl" />
         </div>

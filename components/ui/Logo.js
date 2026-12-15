@@ -20,7 +20,7 @@ export default function Logo({ lang, light = false }) {
     <Link href={`/${lang}`} className="flex items-center gap-2.5 rounded-lg" aria-label="Khedma">
       <LogoMark />
       <span
-        className={`text-2xl font-extrabold tracking-tight ${light ? "text-white" : "text-brand-800"}`}
+        className={`text-[22px] font-extrabold tracking-tight ${light ? "text-white" : "text-ink"}`}
       >
         khedma
       </span>

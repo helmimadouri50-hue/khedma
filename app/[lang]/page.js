@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, CalendarClock, Megaphone, PhoneCall, Wallet } from "lucide-react";
+import { BadgeCheck, CalendarClock, PhoneCall, Wallet } from "lucide-react";
 import SearchBox from "@/components/home/SearchBox";
+import HeroStar from "@/components/home/HeroStar";
 import QuickFilters from "@/components/home/QuickFilters";
 import CategoryGrid from "@/components/home/CategoryGrid";
 import OffreGrid from "@/components/offres/OffreGrid";
@@ -28,33 +29,30 @@ export default async function HomePage({ params }) {
 
   return (
     <>
-      {/* HERO */}
-      <section className="bg-zellij relative overflow-hidden bg-brand-800 text-white">
-        <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-10 sm:pb-16 sm:pt-16">
-          <p className="mb-3 inline-flex rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-brand-100">
-            {dict.hero.eyebrow}
-          </p>
-          <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight rtl:leading-[1.35] sm:text-6xl">
-            {dict.hero.title} <span className="text-sun-400">{dict.hero.titleAccent}</span>
+      {/* HERO : grand titre, la recherche, et l'étoile qui se dessine */}
+      <section className="relative overflow-hidden border-b border-hairline bg-white">
+        <HeroStar className="pointer-events-none absolute -end-24 top-1/2 hidden size-[600px] -translate-y-1/2 text-brand-300 lg:block" />
+        <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-14 sm:pb-24 sm:pt-24">
+          <h1 className="display max-w-3xl text-[44px] text-ink sm:text-7xl">
+            {dict.hero.title} {dict.hero.titleAccent}
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-brand-100 sm:text-xl">{dict.hero.subtitle}</p>
+          <p className="mt-6 max-w-xl text-xl leading-relaxed text-ink-soft sm:text-[22px]">{dict.hero.subtitle}</p>
 
-          <div className="mt-8 max-w-4xl space-y-4">
+          <div className="mt-10 max-w-3xl space-y-5">
             <SearchBox lang={lang} t={dict.hero} />
-            <QuickFilters lang={lang} t={dict.quick} />
+            <QuickFilters lang={lang} t={dict.quick} variant="light" />
           </div>
 
-          <p className="mt-6 text-brand-100">
+          <p className="mt-8 text-[15px] text-ink-soft">
             {dict.hero.employerCta}{" "}
-            <Link href={`/${lang}/publier`} className="font-bold text-sun-300 underline-offset-4 hover:underline">
+            <Link href={`/${lang}/publier`} className="font-semibold text-brand-600 hover:underline">
               {dict.hero.employerLink}
-              <ArrowRight className="ms-1 inline size-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl space-y-16 px-4 py-12">
+      <div className="mx-auto max-w-6xl space-y-24 px-5 py-20 sm:space-y-32 sm:py-28">
         {/* OFFRES URGENTES */}
         {urgentes.length > 0 && (
           <section aria-labelledby="urgent-title">
@@ -86,25 +84,19 @@ export default async function HomePage({ params }) {
         {/* COMMENT ÇA MARCHE */}
         <section aria-labelledby="how-title">
           <SectionHeader title={<span id="how-title">{t.howTitle}</span>} />
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-x-16 gap-y-12 md:grid-cols-2">
             {[
-              { title: t.howCandidate, steps: t.howCandidateSteps, accent: "bg-brand-600 text-white" },
-              { title: t.howEmployer, steps: t.howEmployerSteps, accent: "bg-sun-500 text-brand-950" },
+              { title: t.howCandidate, steps: t.howCandidateSteps },
+              { title: t.howEmployer, steps: t.howEmployerSteps },
             ].map((col) => (
-              <div key={col.title} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-                <h3 className="mb-4 text-lg font-bold text-slate-900">{col.title}</h3>
-                <ol className="space-y-4">
+              <div key={col.title}>
+                <h3 className="mb-6 text-xl font-bold text-ink">{col.title}</h3>
+                <ol className="space-y-6 border-s border-hairline ps-6">
                   {col.steps.map((step, i) => (
-                    <li key={step.title} className="flex gap-3">
-                      <span
-                        className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${col.accent}`}
-                      >
-                        {i + 1}
-                      </span>
-                      <div>
-                        <p className="font-bold text-slate-900">{step.title}</p>
-                        <p className="text-[15px] text-slate-600">{step.text}</p>
-                      </div>
+                    <li key={step.title}>
+                      <p className="text-sm font-semibold tabular-nums text-brand-600">{i + 1}</p>
+                      <p className="text-lg font-bold text-ink">{step.title}</p>
+                      <p className="mt-0.5 text-ink-soft">{step.text}</p>
                     </li>
                   ))}
                 </ol>
@@ -116,32 +108,30 @@ export default async function HomePage({ params }) {
         {/* POURQUOI KHEDMA */}
         <section aria-labelledby="trust-title">
           <SectionHeader title={<span id="trust-title">{t.trustTitle}</span>} />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {t.trust.map((item, i) => {
               const Icon = trustIcons[i];
               return (
-                <li key={item.title} className="rounded-2xl bg-brand-50 p-5">
-                  <Icon className="mb-3 size-7 text-brand-600" aria-hidden="true" />
-                  <p className="font-bold text-slate-900">{item.title}</p>
-                  <p className="text-[15px] text-slate-600">{item.text}</p>
+                <li key={item.title}>
+                  <Icon className="mb-4 size-7 text-brand-600" strokeWidth={1.6} aria-hidden="true" />
+                  <p className="text-lg font-bold text-ink">{item.title}</p>
+                  <p className="mt-1 text-ink-soft">{item.text}</p>
                 </li>
               );
             })}
           </ul>
         </section>
 
-        {/* APPEL AUX EMPLOYEURS */}
-        <section className="bg-zellij overflow-hidden rounded-3xl bg-brand-700 p-6 text-white sm:p-10">
-          <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl font-extrabold sm:text-3xl">{t.employerBoxTitle}</h2>
-              <p className="mt-2 text-brand-100">{t.employerBoxText}</p>
-            </div>
+        {/* APPEL AUX EMPLOYEURS : le seul moment sombre de la page */}
+        <section className="relative overflow-hidden rounded-[32px] bg-ink px-7 py-14 text-white sm:px-14 sm:py-20">
+          <HeroStar className="pointer-events-none absolute -bottom-40 -end-32 size-[420px] text-white/15" />
+          <div className="relative max-w-2xl">
+            <h2 className="display text-4xl sm:text-5xl">{t.employerBoxTitle}</h2>
+            <p className="mt-4 text-lg text-white/70">{t.employerBoxText}</p>
             <Link
               href={`/${lang}/publier`}
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-sun-500 px-6 py-3.5 text-base font-extrabold text-brand-950 hover:bg-sun-400"
+              className="mt-8 inline-flex h-12 items-center rounded-full bg-white px-7 text-base font-bold text-ink transition-colors hover:bg-brand-50"
             >
-              <Megaphone className="size-5" aria-hidden="true" />
               {dict.nav.publish}
             </Link>
           </div>

@@ -16,7 +16,7 @@ export default function QuickFilters({ lang, t, variant = "dark" }) {
   const style =
     variant === "dark"
       ? "border-white/25 bg-white/10 text-white hover:bg-white/20"
-      : "border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:text-brand-700";
+      : "border-hairline bg-white text-ink hover:border-ink/30";
 
   return (
     <ul className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
@@ -24,9 +24,9 @@ export default function QuickFilters({ lang, t, variant = "dark" }) {
         <li key={label} className="shrink-0">
           <Link
             href={href}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${style}`}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-[15px] font-medium transition-colors ${style}`}
           >
-            <Icon className="size-4" aria-hidden="true" />
+            <Icon className="size-4 text-ink-soft" aria-hidden="true" />
             {label}
           </Link>
         </li>

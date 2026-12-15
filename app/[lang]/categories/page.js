@@ -17,8 +17,8 @@ export default async function CategoriesPage({ params }) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">{t.title}</h1>
-      <p className="mb-6 mt-1 text-slate-600">{t.subtitle}</p>
+      <h1 className="display text-4xl text-ink sm:text-5xl">{t.title}</h1>
+      <p className="mb-6 mt-1 text-ink-soft">{t.subtitle}</p>
       <CategoryGrid lang={lang} counts={countByCategorie(await loadOffres(), new Date())} countLabel={t.count} />
     </div>
   );

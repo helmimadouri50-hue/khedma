@@ -42,17 +42,17 @@ export default async function CategoriePage({ params }) {
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-600 text-white">
+          <span className="flex size-14 items-center justify-center rounded-[24px] bg-brand-600 text-white">
             <CategoryIcon name={categorie.icon} className="size-7" />
           </span>
           <div>
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">{categorie.name[lang]}</h1>
-            <p className="text-slate-600">{t.count(offres.length)}</p>
+            <h1 className="display text-4xl text-ink sm:text-5xl">{categorie.name[lang]}</h1>
+            <p className="text-ink-soft">{t.count(offres.length)}</p>
           </div>
         </div>
         <Link
           href={`/${lang}/offres?categorie=${slug}`}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-[15px] font-bold text-slate-700 hover:bg-slate-50"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-[15px] font-bold text-ink hover:bg-ground"
         >
           <SlidersHorizontal className="size-4" aria-hidden="true" />
           {t.refine}
@@ -62,7 +62,7 @@ export default async function CategoriePage({ params }) {
       {offres.length > 0 ? (
         <OffreGrid offres={offres} lang={lang} dict={dict} now={now} />
       ) : (
-        <p className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center text-slate-600">
+        <p className="rounded-[24px] border border-dashed border-slate-300 bg-white px-6 py-12 text-center text-ink-soft">
           {t.empty}
         </p>
       )}

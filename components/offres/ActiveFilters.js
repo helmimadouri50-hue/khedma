@@ -38,7 +38,7 @@ export default function ActiveFilters({ lang, filters, dict }) {
           <span className="sr-only">{dict.offers.remove}</span>
         </Link>
       ))}
-      <Link href={`/${lang}/offres`} scroll={false} className="px-2 text-sm font-bold text-slate-500 hover:text-slate-800">
+      <Link href={`/${lang}/offres`} scroll={false} className="px-2 text-sm font-bold text-ink-soft hover:text-ink">
         {dict.offers.clearAll}
       </Link>
     </div>
