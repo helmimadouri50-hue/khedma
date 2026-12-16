@@ -31,7 +31,7 @@ export default async function HomePage({ params }) {
     <>
       {/* HERO : grand titre, la recherche, et l'étoile qui se dessine */}
       <section className="relative overflow-hidden border-b border-hairline bg-white">
-        <HeroStar className="pointer-events-none absolute -end-24 top-1/2 hidden size-[600px] -translate-y-1/2 text-brand-300 lg:block" />
+        <HeroStar className="pointer-events-none absolute -end-20 -top-28 size-[280px] text-brand-200 sm:-end-16 sm:size-[380px] lg:-end-24 lg:top-1/2 lg:size-[600px] lg:-translate-y-1/2 lg:text-brand-300" />
         <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-14 sm:pb-24 sm:pt-24">
           <h1 className="display max-w-3xl text-[44px] text-ink sm:text-7xl">
             {dict.hero.title} {dict.hero.titleAccent}
